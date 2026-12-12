@@ -58,7 +58,8 @@ import {
 } from 'react-icons/md';
 import { RiBearSmileLine } from 'react-icons/ri';
 import { BiData } from 'react-icons/bi';
-import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic } from 'react-icons/si';
+import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic, SiCloudflare, SiRedis, SiHuggingface, SiSwift, SiLinux, SiAppstore } from 'react-icons/si';
+import { FaAws } from 'react-icons/fa';
 
 export const skillIcons = {
   'Product Ownership': { Icon: MdOutlineInventory2, color: '#ffff00' },
@@ -98,6 +99,19 @@ export const skillIcons = {
   'Database Indexing': { Icon: BiData, color: '#4169E1' },
   LINQ: { Icon: TbBrandCSharp, color: '#239120' },
   Docker: { Icon: SiDocker, color: '#2496ED' },
+  'AWS (EC2, S3, RDS)': { Icon: FaAws, color: '#FF9900' },
+  'Cloudflare (R2)': { Icon: SiCloudflare, color: '#F38020' },
+  'Linux Servers': { Icon: SiLinux, color: '#FCC624' },
+  'App Store & Play Store': { Icon: SiAppstore, color: '#0D96F6' },
+  Redis: { Icon: SiRedis, color: '#FF4438' },
+  BullMQ: { Icon: SiRedis, color: '#E5484D' },
+  'Background Workers': { Icon: MdOutlineHub, color: '#22C55E' },
+  SwiftUI: { Icon: SiSwift, color: '#F05138' },
+  'Hugging Face': { Icon: SiHuggingface, color: '#FFD21E' },
+  RAG: { Icon: MdSmartToy, color: '#A78BFA' },
+  Embeddings: { Icon: MdSmartToy, color: '#38BDF8' },
+  Chunking: { Icon: MdSmartToy, color: '#22C55E' },
+  'AI Chatbots': { Icon: MdSmartToy, color: '#ffff00' },
   OpenRouter: { Icon: MdSmartToy, color: '#ffff00' },
   DeepSeek: { Icon: MdSmartToy, color: '#4D6BFE' },
   'Agentic AI': { Icon: MdSmartToy, color: '#ffff00' },
@@ -218,6 +232,12 @@ const skillIconAliases = {
   'event-driven architecture': 'Event-driven architecture',
   'event driven architecture': 'Event-driven architecture',
   docker: 'Docker',
+  redis: 'Redis',
+  bullmq: 'BullMQ',
+  aws: 'AWS (EC2, S3, RDS)',
+  cloudflare: 'Cloudflare (R2)',
+  'hugging face': 'Hugging Face',
+  huggingface: 'Hugging Face',
   linq: 'LINQ',
   'database indexing': 'Database Indexing',
   openrouter: 'OpenRouter',

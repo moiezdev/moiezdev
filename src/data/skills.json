@@ -2,12 +2,17 @@
   {
     "category": "AI & Automation",
     "items": [
+      "LLM features",
+      "RAG",
+      "Embeddings",
+      "Chunking",
+      "Hugging Face",
+      "AI Chatbots",
       "OpenRouter",
       "DeepSeek",
       "Claude Code",
       "Cursor",
-      "GitHub Copilot",
-      "LLM features"
+      "GitHub Copilot"
     ]
   },
   {
@@ -42,7 +47,8 @@
       "Buefy",
       "Jquery",
       "Flutter",
-      "React Native"
+      "React Native",
+      "SwiftUI"
     ]
   },
   {
@@ -69,7 +75,8 @@
       "SQL Server",
       "Prisma",
       "Redis",
-      "BullMQ"
+      "BullMQ",
+      "Background Workers"
     ]
   },
   {
@@ -112,13 +119,18 @@
     ]
   },
   {
-    "category": "Tools & Platforms",
+    "category": "Cloud & DevOps",
     "items": [
+      "AWS (EC2, S3, RDS)",
+      "Cloudflare (R2)",
+      "Docker",
+      "Linux Servers",
+      "CI/CD",
+      "Vercel",
+      "App Store & Play Store",
       "Git",
       "GitHub",
-      "GitLab",
-      "Vercel",
-      "CI/CD"
+      "GitLab"
     ]
   },
   {

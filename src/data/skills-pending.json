@@ -7,7 +7,7 @@
     "Backend": ["LINQ"],
     "Programming Languages": ["Python"],
     "Performance & Security": ["Caching", "Database Indexing", "OIDC"],
-    "Tools & Platforms": ["Jira", "Trello", "Vite", "Netlify", "Docker"],
+    "Cloud & DevOps": ["Jira", "Trello", "Vite", "Netlify"],
     "AI & Automation": ["Agentic AI"],
     "Collaboration": ["Scrum", "Test-Driven Development"],
     "Design & Prototyping": ["Sketch"]

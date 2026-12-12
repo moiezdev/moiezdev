@@ -109,6 +109,7 @@ export function buildContext(question = '', { path = '/', previousQuestion = '' 
       location: profile.location,
       experienceYears: years,
       summary: profile.identity,
+      deployment: profile.deployment,
       availability: 'Available for AI engineer and full-stack roles (Riyadh, GCC, remote), and open to freelance/contract projects',
       workAuthorization: profile.iqama,
     },
