@@ -10,7 +10,7 @@ const TECHNICAL_CATEGORIES = new Set([
   'Backend',
   'Databases',
   'Programming Languages',
-  'Tools & Platforms',
+  'Cloud & DevOps',
   'Design & Prototyping',
   'Integrations',
   'AI & Automation',

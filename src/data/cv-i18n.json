@@ -4,7 +4,7 @@
     "headline": "AI Engineer | Senior Full-Stack Engineer (TypeScript, Node.js/NestJS, React/Next.js)",
     "location": "Riyadh, Saudi Arabia",
     "iqama": "Transferable Iqama · Available Immediately",
-    "summary": "AI Engineer and Senior Full-Stack Engineer with {{experienceYears}} years of experience building production systems in TypeScript, Node.js/NestJS and React/Next.js, specialised in retail and SaaS: POS platforms, loyalty programs, payment integrations and e-commerce. Builds LLM-powered features with OpenRouter (DeepSeek), including smart menu search, AI-based analysis of restaurant data and a client-facing support chatbot. Designed and built a restaurant POS and loyalty platform end-to-end, including Apple/Google Wallet passes, event-driven background processing, and a ~64% reduction in API response times. Experienced with payment gateways (MyFatoorah, Moyasar), authentication (OAuth2, JWT, SSO, RBAC) and CRM integrations. Uses AI coding tools (Claude Code, Cursor, GitHub Copilot) to ship faster, while owning the design, review and testing of everything that reaches production.",
+    "summary": "AI Engineer and Senior Full-Stack Engineer with {{experienceYears}} years of experience building production systems in TypeScript, Node.js/NestJS and React/Next.js, specialised in retail and SaaS: POS platforms, loyalty programs, payment integrations and e-commerce. Builds LLM-powered features with OpenRouter (DeepSeek) and Hugging Face, including RAG pipelines (chunking, embeddings and semantic search), MCP (Model Context Protocol) servers and tools, smart menu search, AI-based analysis of restaurant data and a client-facing support chatbot. Designed and built a restaurant POS and loyalty platform end-to-end, including Apple/Google Wallet passes, event-driven background processing, and a ~64% reduction in API response times. Handles production deployments end to end: CI/CD, Docker and Linux servers on AWS (EC2, S3, RDS) and Cloudflare (R2), Redis with BullMQ background workers, and releases of web apps and Android/iOS apps. Experienced with payment gateways (MyFatoorah, Moyasar), authentication (OAuth2, JWT, SSO, RBAC) and CRM integrations. Uses AI coding tools (Claude Code, Cursor, GitHub Copilot) to ship faster, while owning the design, review and testing of everything that reaches production.",
     "labels": {
       "summary": "Professional Summary",
       "experience": "Professional Experience",
@@ -29,7 +29,7 @@
       "Performance & Security": "Performance & Security",
       "Integrations": "Integrations",
       "AI & Automation": "AI & Automation",
-      "Tools & Platforms": "Tools",
+      "Cloud & DevOps": "Cloud & DevOps",
       "Collaboration": "Collaboration",
       "Design & Prototyping": "Design"
     }
@@ -39,7 +39,7 @@
     "headline": "مهندس ذكاء اصطناعي | مهندس برمجيات متكامل أول ⁦(TypeScript, Node.js/NestJS, React/Next.js)⁩",
     "location": "الرياض، المملكة العربية السعودية",
     "iqama": "إقامة قابلة للنقل · متاح فوراً",
-    "summary": "مهندس ذكاء اصطناعي ومهندس برمجيات متكامل أول بخبرة {{experienceYears}} سنوات في بناء أنظمة إنتاجية باستخدام TypeScript وNode.js/NestJS وReact/Next.js، متخصص في قطاعي التجزئة والبرمجيات كخدمة: أنظمة نقاط البيع، وبرامج الولاء، وتكامل الدفع، والتجارة الإلكترونية. أبني ميزات مدعومة بالنماذج اللغوية الكبيرة عبر OpenRouter (DeepSeek)، منها البحث الذكي في القوائم، وتحليل بيانات المطاعم بالذكاء الاصطناعي، وروبوت محادثة لدعم العملاء. صممت وبنيت منصة نقاط بيع وولاء للمطاعم من البداية إلى النهاية، تشمل بطاقات Apple/Google Wallet، والمعالجة الخلفية القائمة على الأحداث، وخفض زمن استجابة الواجهات بنحو 64٪. خبرة في بوابات الدفع (MyFatoorah وMoyasar)، والمصادقة (OAuth2 وJWT وSSO وRBAC)، وتكامل أنظمة CRM. أستخدم أدوات البرمجة بالذكاء الاصطناعي (Claude Code وCursor وGitHub Copilot) لتسريع التسليم، مع تحمّل مسؤولية التصميم والمراجعة والاختبار لكل ما يصل إلى الإنتاج.",
+    "summary": "مهندس ذكاء اصطناعي ومهندس برمجيات متكامل أول بخبرة {{experienceYears}} سنوات في بناء أنظمة إنتاجية باستخدام TypeScript وNode.js/NestJS وReact/Next.js، متخصص في قطاعي التجزئة والبرمجيات كخدمة: أنظمة نقاط البيع، وبرامج الولاء، وتكامل الدفع، والتجارة الإلكترونية. أبني ميزات مدعومة بالنماذج اللغوية الكبيرة عبر OpenRouter (DeepSeek) وHugging Face، منها أنظمة RAG (تقسيم النصوص والتضمينات والبحث الدلالي)، وخوادم وأدوات MCP ⁦(Model Context Protocol)⁩، والبحث الذكي في القوائم، وتحليل بيانات المطاعم بالذكاء الاصطناعي، وروبوت محادثة لدعم العملاء. صممت وبنيت منصة نقاط بيع وولاء للمطاعم من البداية إلى النهاية، تشمل بطاقات Apple/Google Wallet، والمعالجة الخلفية القائمة على الأحداث، وخفض زمن استجابة الواجهات بنحو 64٪. أتولى النشر على بيئات الإنتاج من البداية إلى النهاية: CI/CD وDocker وخوادم Linux على AWS ⁦(EC2, S3, RDS)⁩ وCloudflare ⁦(R2)⁩، وRedis مع عمّال BullMQ للمهام الخلفية، وإطلاق تطبيقات الويب وتطبيقات Android وiOS. خبرة في بوابات الدفع (MyFatoorah وMoyasar)، والمصادقة (OAuth2 وJWT وSSO وRBAC)، وتكامل أنظمة CRM. أستخدم أدوات البرمجة بالذكاء الاصطناعي (Claude Code وCursor وGitHub Copilot) لتسريع التسليم، مع تحمّل مسؤولية التصميم والمراجعة والاختبار لكل ما يصل إلى الإنتاج.",
     "labels": {
       "summary": "الملخص المهني",
       "experience": "الخبرة المهنية",
@@ -74,7 +74,7 @@
       "Performance & Security": "الأداء والأمان",
       "Integrations": "التكاملات",
       "AI & Automation": "الذكاء الاصطناعي والأتمتة",
-      "Tools & Platforms": "الأدوات",
+      "Cloud & DevOps": "السحابة وDevOps",
       "Collaboration": "التعاون",
       "Design & Prototyping": "التصميم"
     },
@@ -82,7 +82,7 @@
       "twlm": {
         "title": "مهندس برمجيات أول · متكامل",
         "location": "المملكة العربية السعودية",
-        "period": "فبراير 2025 – الآن",
+        "period": "فبراير 2025 – أكتوبر 2026",
         "summary": "نقاط بيع للمطاعم، وولاء، ومحافظ رقمية، وبحث ذكي لقطاع التجزئة الخليجي — من التصميم المعماري حتى الإنتاج.",
         "highlights": [
           "صممت وبنيت منصة نقاط بيع للمطاعم مع ميزات الولاء والعروض والمحافظ الرقمية، من التصميم المعماري حتى التسليم للإنتاج.",

@@ -28,12 +28,18 @@ var skills_default = [
   {
     category: "AI & Automation",
     items: [
+      "LLM features",
+      "RAG",
+      "Embeddings",
+      "Chunking",
+      "Hugging Face",
+      "MCP Servers",
+      "AI Chatbots",
       "OpenRouter",
       "DeepSeek",
       "Claude Code",
       "Cursor",
-      "GitHub Copilot",
-      "LLM features"
+      "GitHub Copilot"
     ]
   },
   {
@@ -68,7 +74,8 @@ var skills_default = [
       "Buefy",
       "Jquery",
       "Flutter",
-      "React Native"
+      "React Native",
+      "SwiftUI"
     ]
   },
   {
@@ -95,7 +102,8 @@ var skills_default = [
       "SQL Server",
       "Prisma",
       "Redis",
-      "BullMQ"
+      "BullMQ",
+      "Background Workers"
     ]
   },
   {
@@ -138,13 +146,18 @@ var skills_default = [
     ]
   },
   {
-    category: "Tools & Platforms",
+    category: "Cloud & DevOps",
     items: [
+      "AWS (EC2, S3, RDS)",
+      "Cloudflare (R2)",
+      "Docker",
+      "Linux Servers",
+      "CI/CD",
+      "Vercel",
+      "App Store & Play Store",
       "Git",
       "GitHub",
-      "GitLab",
-      "Vercel",
-      "CI/CD"
+      "GitLab"
     ]
   },
   {
@@ -215,9 +228,10 @@ var chatbot_default = {
     headline: "AI Engineer | Senior Full-Stack Engineer (TypeScript, Node.js/NestJS, React/Next.js)",
     location: "Riyadh, Saudi Arabia",
     careerStart: "2019-05-01",
-    identity: "AI Engineer and Senior Full-Stack Engineer with experience across retail, travel and SaaS. Owns features end to end \u2014 from understanding the business problem to architecture, build, deploy and iteration. Designs systems (event-driven workflows, data access layers, auth/RBAC, background jobs) and ships them across web, mobile and integrations: POS and payments, loyalty and wallet passes, booking engines, e-commerce storefronts, internal dashboards, and AI features with OpenRouter/DeepSeek.",
+    identity: "AI Engineer and Senior Full-Stack Engineer with experience across retail, travel and SaaS. Owns features end to end \u2014 from understanding the business problem to architecture, build, deploy and iteration. Designs systems (event-driven workflows, data access layers, auth/RBAC, background jobs) and ships them across web, mobile and integrations: POS and payments, loyalty and wallet passes, booking engines, e-commerce storefronts, internal dashboards, and AI features with OpenRouter/DeepSeek. On the AI side he also builds RAG: chunking documents, creating embeddings (including Hugging Face models) and wiring semantic search into chatbots and smart search. He also builds MCP (Model Context Protocol) servers and tools that let AI assistants use real systems.",
     iqama: "Transferable Iqama \xB7 Available Immediately",
-    portfolioUrl: "https://www.moiez.dev"
+    portfolioUrl: "https://www.moiez.dev",
+    deployment: "Handles basic-to-solid production deployments himself: Node.js/NestJS servers and web apps on AWS (EC2, S3, RDS) and Linux servers with Docker and CI/CD (GitLab, GitHub), Vercel for front ends, Cloudflare (R2 storage, redirects), Redis with BullMQ queues and background workers, search, and releasing Android and iOS apps to the Play Store and App Store. Example: a multi-store e-commerce marketplace with background jobs and product search, deployed in Docker on AWS (EC2, RDS) with Cloudflare R2 for files and images."
   },
   lowPriorityProjectIds: [
     "eims",
@@ -314,7 +328,10 @@ var chatbot_default = {
       "support chatbot",
       "company chatbot",
       "customer support bot",
-      "ai chatbot"
+      "ai chatbot",
+      "rag",
+      "embeddings",
+      "mcp"
     ]
   },
   audiences: {
@@ -322,6 +339,7 @@ var chatbot_default = {
       lookingFor: "AI Engineer and Senior Full-Stack Engineer roles (full-time) in Riyadh, the GCC or remote \u2014 LLM features, TypeScript, Node.js/NestJS, React/Next.js.",
       pitch: [
         "AI Engineer and Senior Full-Stack Engineer who owns features end to end \u2014 architecture, backend, frontend and delivery.",
+        "Covers the AI stack beyond prompts (RAG, embeddings, chunking, Hugging Face, MCP servers, OpenRouter/DeepSeek) and ships his own work to production: AWS (EC2, S3, RDS), Cloudflare R2, Docker, CI/CD, Redis/BullMQ workers, and Android/iOS app releases.",
         "Proven impact: ~70% fewer support requests and ~64% lower API latency at TWLM; ~25% less downtime at ACCIONA; B2B travel platforms (AATourism and City Arrivals combined) serving 10K+ monthly users.",
         "Built production integrations recruiters in the Gulf care about: MyFatoorah and Moyasar payments, Apple/Google Wallet, Sabre/Amadeus booking engines, OpenRouter/DeepSeek LLMs.",
         "Based in Riyadh and building for the Gulf market; transferable Iqama, available immediately."
@@ -336,8 +354,9 @@ var chatbot_default = {
         "Payments with Gulf gateways (MyFatoorah, Moyasar) and webhook-driven workflows",
         "Booking and travel engines (Sabre, Amadeus), e-commerce storefronts and CMS/page builders",
         "Internal dashboards, reporting and admin tools with RBAC/SSO",
-        "AI features: LLM search, assistants and data analysis via OpenRouter/DeepSeek",
-        "Mobile apps with Flutter (as part of a product)"
+        "AI features: RAG chatbots and smart search over your own documents (chunking, embeddings, Hugging Face), LLM assistants and data analysis via OpenRouter/DeepSeek",
+        "Mobile apps with Flutter (as part of a product)",
+        "Deployment and hosting: servers and web apps on AWS (EC2, S3, RDS), Cloudflare (R2, redirects), Docker, CI/CD, Redis/BullMQ background workers, and publishing Android/iOS apps"
       ],
       howHeWorks: [
         "Understand: the business goal, users and constraints first.",
@@ -357,8 +376,8 @@ var experience_default = [
     title: "Senior Software Engineer \xB7 Full Stack",
     company: "TWLM",
     location: "Saudi Arabia",
-    period: "Feb 2025 \u2013 Present",
-    current: true,
+    period: "Feb 2025 \u2013 Oct 2026",
+    current: false,
     companyUrl: "https://twlm.solutions/",
     logo: "/company-logos/twlm.svg",
     summary: "Restaurant POS, loyalty, wallets and AI search for Gulf retail \u2014 designed and built from architecture to production.",
@@ -1766,6 +1785,7 @@ function buildContext(question = "", { path = "/", previousQuestion = "" } = {})
       location: profile.location,
       experienceYears: years,
       summary: profile.identity,
+      deployment: profile.deployment,
       availability: "Available for AI engineer and full-stack roles (Riyadh, GCC, remote), and open to freelance/contract projects",
       workAuthorization: profile.iqama
     },
