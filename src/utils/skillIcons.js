@@ -58,7 +58,7 @@ import {
 } from 'react-icons/md';
 import { RiBearSmileLine } from 'react-icons/ri';
 import { BiData } from 'react-icons/bi';
-import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic, SiCloudflare, SiRedis, SiHuggingface, SiSwift, SiLinux, SiAppstore } from 'react-icons/si';
+import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic, SiCloudflare, SiRedis, SiHuggingface, SiSwift, SiLinux, SiAppstore, SiModelcontextprotocol } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 
 export const skillIcons = {
@@ -109,6 +109,7 @@ export const skillIcons = {
   SwiftUI: { Icon: SiSwift, color: '#F05138' },
   'Hugging Face': { Icon: SiHuggingface, color: '#FFD21E' },
   RAG: { Icon: MdSmartToy, color: '#A78BFA' },
+  'MCP Servers': { Icon: SiModelcontextprotocol, color: '#FFFFFF' },
   Embeddings: { Icon: MdSmartToy, color: '#38BDF8' },
   Chunking: { Icon: MdSmartToy, color: '#22C55E' },
   'AI Chatbots': { Icon: MdSmartToy, color: '#ffff00' },
@@ -238,6 +239,7 @@ const skillIconAliases = {
   cloudflare: 'Cloudflare (R2)',
   'hugging face': 'Hugging Face',
   huggingface: 'Hugging Face',
+  mcp: 'MCP Servers',
   linq: 'LINQ',
   'database indexing': 'Database Indexing',
   openrouter: 'OpenRouter',
