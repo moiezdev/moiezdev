@@ -4,7 +4,7 @@ const HISTORY_TURNS = 8;
 const SID_KEY = 'forge-sid';
 
 /** Random id for this browser tab's conversation, so its messages group together in Moieez's Telegram. */
-function chatSessionId() {
+export function chatSessionId() {
   try {
     let sid = sessionStorage.getItem(SID_KEY);
     if (!sid) {

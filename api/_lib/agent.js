@@ -30,7 +30,7 @@ const MAX_TOOL_ROUNDS = 3;
 const FIRST_K = 4;
 const SOURCE_LABEL = { site: 'Portfolio', cv: 'CV', linkedin: 'LinkedIn', github: 'GitHub' };
 
-const TOOLS = [
+export const TOOLS = [
   {
     type: 'function',
     function: {
@@ -129,7 +129,7 @@ function cleanLead(args) {
   return lead.email || lead.phone ? lead : null;
 }
 
-async function runTool(name, args, seen, leads, restore) {
+export async function runTool(name, args, seen = new Map(), leads = [], restore = (v) => v) {
   if (name === 'save_lead') {
     const lead = cleanLead(Object.fromEntries(Object.entries(args).map(([k, v]) => [k, restore(v)])));
     if (!lead) return 'Not saved: needs a valid email or phone number. Ask the visitor for one.';

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { HiMicrophone, HiStop, HiVolumeOff, HiVolumeUp, HiX } from 'react-icons/hi';
+import { HiMicrophone, HiPhone, HiStop, HiVolumeOff, HiVolumeUp, HiX } from 'react-icons/hi';
 import RobotAvatar from './RobotAvatar';
 import MessageText from './MessageText';
 import { askBot } from '../../utils/askBot';
@@ -19,6 +19,8 @@ import {
 import { t } from '../../i18n/content';
 import { usePreferences } from '../../context/Preferences';
 import { BOTFOLIO_OPEN_EVENT, takeBotfolioRequest } from '../../utils/botfolio';
+import { canTalkLive, startLiveVoice } from '../../lib/liveVoice';
+import { chatSessionId } from '../../lib/chatHandler';
 
 const VOICE_PREF_KEY = 'botfolio-voice';
 
@@ -78,6 +80,10 @@ const ChatBot = () => {
   const inputRef = useRef(null);
   const msgIdRef = useRef(1);
   const listenerRef = useRef(null);
+  // live voice call (Gemini Live): null when off
+  const [live, setLive] = useState(null); // { state, caption?, error? }
+  const [liveAvailable, setLiveAvailable] = useState(false);
+  const liveRef = useRef(null);
   const sendRef = useRef(() => {});
   const voiceOnRef = useRef(voiceOn);
   voiceOnRef.current = voiceOn;
@@ -188,7 +194,64 @@ const ChatBot = () => {
     stopListen({ send: false });
   };
 
+  const endLive = () => {
+    liveRef.current?.stop();
+    liveRef.current = null;
+  };
+
+  const startLive = () => {
+    if (liveRef.current) return endLive();
+    haltAudio();
+    setLive({ state: 'connecting' });
+    liveRef.current = startLiveVoice({
+      lang,
+      path: pathname,
+      sid: chatSessionId(),
+      onState: (state, detail) => {
+        if (state === 'ended') {
+          liveRef.current = null;
+          setLive((cur) => (cur?.error ? cur : null));
+          return;
+        }
+        if (state === 'error') {
+          liveRef.current = null;
+          setLive({ state: 'error', error: detail === 'mic_denied' ? 'liveMicDenied' : 'liveFailed' });
+          setTimeout(() => setLive((cur) => (cur?.state === 'error' ? null : cur)), 6000);
+          return;
+        }
+        setLive((cur) => ({ ...(cur || {}), state }));
+      },
+      onTranscript: ({ role, text, final }) => {
+        if (!final) {
+          setLive((cur) => (cur ? { ...cur, caption: text } : cur));
+          return;
+        }
+        setLive((cur) => (cur ? { ...cur, caption: '' } : cur));
+        const id = `${role === 'user' ? 'u' : 'b'}-${msgIdRef.current++}`;
+        setMessages((prev) => [
+          ...prev,
+          role === 'user' ? { id, role: 'user', text } : { id, role: 'bot', ...prepareBotReply(text), typed: true },
+        ]);
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (!open || liveAvailable || !canTalkLive()) return;
+    let gone = false;
+    fetch('/api/live')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => !gone && setLiveAvailable(Boolean(d?.configured)))
+      .catch(() => {});
+    return () => {
+      gone = true;
+    };
+  }, [open, liveAvailable]);
+
+  useEffect(() => () => liveRef.current?.stop(), []);
+
   const closeChat = () => {
+    endLive();
     haltAudio();
     const panel = panelRef.current;
     if (!panel) {
@@ -467,6 +530,18 @@ const ChatBot = () => {
                       : ''}
               </p>
             </div>
+            {liveAvailable && (
+              <button
+                type="button"
+                onClick={startLive}
+                className={`${ICON_BTN} ${live && live.state !== 'error' ? 'text-accent bg-fill' : ''}`}
+                aria-pressed={Boolean(live && live.state !== 'error')}
+                aria-label={live && live.state !== 'error' ? t(lang, 'chat.liveEnd') : t(lang, 'chat.liveStart')}
+                title={live && live.state !== 'error' ? t(lang, 'chat.liveEnd') : t(lang, 'chat.liveStart')}
+              >
+                <HiPhone className="w-4 h-4" aria-hidden />
+              </button>
+            )}
             {speechReady.speak && (
               <button
                 type="button"
@@ -573,6 +648,39 @@ const ChatBot = () => {
               </div>
             )}
           </div>
+
+          {live && (
+            <div className="flex items-center gap-2 border-t border-separator px-4 py-2.5" role="status" aria-live="polite">
+              {live.state !== 'error' && (
+                <span
+                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${live.state === 'speaking' ? 'bg-accent animate-pulse' : live.state === 'listening' ? 'bg-green-500 animate-pulse' : 'bg-label-3'}`}
+                  aria-hidden
+                />
+              )}
+              <p className="flex-1 min-w-0 text-[13px] text-label-2 truncate">
+                {live.caption ||
+                  t(
+                    lang,
+                    live.state === 'error'
+                      ? `chat.${live.error}`
+                      : live.state === 'speaking'
+                        ? 'chat.liveSpeaking'
+                        : live.state === 'listening'
+                          ? 'chat.liveListening'
+                          : 'chat.liveConnecting',
+                  )}
+              </p>
+              {live.state !== 'error' && (
+                <button
+                  type="button"
+                  onClick={endLive}
+                  className="shrink-0 rounded-full bg-red-500 text-white text-[12px] font-medium px-3 py-1 hover:bg-red-600 transition-colors cursor-pointer"
+                >
+                  {t(lang, 'chat.liveEnd')}
+                </button>
+              )}
+            </div>
+          )}
 
           <form onSubmit={onSubmit} className="p-3 border-t border-separator">
             <div className="flex items-center gap-1.5 rounded-full bg-surface ring-1 ring-separator ps-1.5 pe-1.5 py-1.5 focus-within:ring-accent transition-shadow">
