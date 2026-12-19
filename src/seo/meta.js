@@ -216,6 +216,7 @@ const PERSON = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: SITE_NAME,
+  alternateName: ['Moiz', 'Moiez ur Rehman', 'MoizDev', 'moiezdev'],
   jobTitle: ROLE_TITLE,
   description:
     'AI Engineer and Senior Full-Stack Engineer in Riyadh, building LLM features, POS, payments and loyalty products for retail and SaaS.',
@@ -224,7 +225,12 @@ const PERSON = {
   email: 'mailto:moiezdev@gmail.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Riyadh', addressCountry: 'SA' },
   sameAs: ['https://www.linkedin.com/in/moiezdev', 'https://github.com/moiezdev'],
-  worksFor: { '@type': 'Organization', name: 'TWLM', url: 'https://twlm.solutions/' },
+  // the role titles people search for; each one is backed by the CV and the Experience page
+  hasOccupation: ['AI Engineer', 'Software Engineer', 'Full Stack Engineer'].map((name) => ({
+    '@type': 'Occupation',
+    name,
+    occupationLocation: { '@type': 'City', name: 'Riyadh' },
+  })),
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'National College of Business Administration & Economics' },
   knowsLanguage: ['English', 'Urdu', 'Hindi'],
   knowsAbout: [
@@ -241,6 +247,10 @@ const PERSON = {
     'Redis',
     'Event-driven architecture',
     'LLM integration',
+    'Retrieval-augmented generation (RAG)',
+    'Embeddings and semantic search',
+    'AI agents and tool calling',
+    'MCP servers',
     'Point of sale (POS) systems',
     'Payment gateway integration',
     'Loyalty programs',

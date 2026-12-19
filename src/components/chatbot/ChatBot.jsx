@@ -289,6 +289,11 @@ const ChatBot = () => {
   useEffect(() => () => haltAudio(), []);
 
   const goTo = (to) => {
+    // files (the CV PDF) open in a new tab instead of going through the router
+    if (/\.pdf$/i.test(to)) {
+      window.open(to, '_blank', 'noopener');
+      return;
+    }
     navigate(to);
   };
 
