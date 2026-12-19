@@ -41,6 +41,10 @@ export function cleanForSpeech(text) {
     .replace(/\btel:/gi, '')
     .replace(/~~>/g, '')
     .replace(/[—–]/g, ', ')
+    .replace(/\s*\n\s*[•·-]\s*/g, '. ') // bullets become pauses
+    .replace(/([:.!?])\./g, '$1')
+    .replace(/[•·]/g, ', ')
+    .replace(/\s*%/g, ' percent')
     .replace(/[#*_`]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
