@@ -245,7 +245,6 @@
       "rateLimited": "You're asking faster than I can keep up — give it a minute, or reach Moieez directly on the [[nav:/contact|Contact page]].",
       "newChat": "New chat",
       "sources": "From",
-      "logNotice": "Chats are saved without your IP. Emails and phone numbers are removed before your message reaches the AI (Groq, with Google Gemini as backup).",
       "sugg": {
         "moreAbout": "More about {{name}}",
         "stackOf": "Tech stack of {{name}}",
@@ -792,7 +791,6 @@
       "rateLimited": "أسئلتك أسرع مما أستطيع مواكبته — انتظر دقيقة، أو تواصل مع معيز مباشرة عبر [[nav:/contact|صفحة التواصل]].",
       "newChat": "محادثة جديدة",
       "sources": "المصدر",
-      "logNotice": "تُحفظ المحادثات دون عنوان IP. تُحذف عناوين البريد وأرقام الهواتف قبل وصول رسالتك إلى الذكاء الاصطناعي (Groq، وGoogle Gemini احتياطياً).",
       "sugg": {
         "moreAbout": "المزيد عن {{name}}",
         "stackOf": "التقنيات المستخدمة في {{name}}",
