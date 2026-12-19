@@ -7,6 +7,9 @@
 const WS_URL =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
 const OUTPUT_RATE = 24000;
+// free-tier friendly: a call ends by itself after 5 minutes, or after 45 s of nobody talking
+const MAX_CALL_MS = 5 * 60 * 1000;
+const IDLE_MS = 45 * 1000;
 
 const toBase64 = (buf) => {
   const bytes = new Uint8Array(buf);
@@ -50,6 +53,12 @@ export function startLiveVoice({ lang, path, sid, onState = () => {}, onTranscri
   let userText = '';
   let botText = '';
   const log = [];
+  let lastActivity = Date.now();
+  let timer;
+
+  const touch = () => {
+    lastActivity = Date.now();
+  };
 
   const flush = () => {
     if (userText.trim()) {
@@ -88,6 +97,7 @@ export function startLiveVoice({ lang, path, sid, onState = () => {}, onTranscri
     src.start(playAt);
     playAt += buf.duration;
     playing.add(src);
+    touch();
     src.onended = () => {
       playing.delete(src);
       if (!playing.size && !closed) onState('listening');
@@ -127,6 +137,7 @@ export function startLiveVoice({ lang, path, sid, onState = () => {}, onTranscri
       onState('listening');
     }
     if (sc.inputTranscription?.text) {
+      touch();
       if (botText) flush();
       userText += sc.inputTranscription.text;
       onTranscript({ role: 'user', text: userText.trim(), final: false });
@@ -159,6 +170,10 @@ export function startLiveVoice({ lang, path, sid, onState = () => {}, onTranscri
 
     ws = new WebSocket(`${WS_URL}?access_token=${encodeURIComponent(token)}`);
     ws.onopen = () => ws.send(JSON.stringify({ setup: { model: `models/${model}` } }));
+    const startedAt = Date.now();
+    timer = setInterval(() => {
+      if (Date.now() - startedAt > MAX_CALL_MS || (!playing.size && Date.now() - lastActivity > IDLE_MS)) stop();
+    }, 2000);
     ws.onmessage = async (e) => {
       const text = typeof e.data === 'string' ? e.data : await e.data.text();
       try {
@@ -183,6 +198,7 @@ export function startLiveVoice({ lang, path, sid, onState = () => {}, onTranscri
   function stop() {
     if (closed) return;
     closed = true;
+    clearInterval(timer);
     flush();
     stopPlayback();
     try {

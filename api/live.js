@@ -11,7 +11,9 @@ import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_li
 import { createLiveToken, liveConfigured, liveModel } from './_lib/live.js';
 import { notifyChat } from './_lib/telegram.js';
 
-const tokenLimited = createRateLimiter({ limit: 6, windowMs: 10 * 60 * 1000 });
+const tokenLimited = createRateLimiter({ limit: 3, windowMs: 10 * 60 * 1000 });
+// keeps the free Gemini quota safe: calls per day across all visitors (per server instance)
+const dailyLimited = createRateLimiter({ limit: Number(process.env.LIVE_DAILY_CALLS) || 60, windowMs: 24 * 60 * 60 * 1000 });
 const toolLimited = createRateLimiter({ limit: 60, windowMs: 10 * 60 * 1000 });
 
 export default async function handler(req, res) {
@@ -30,7 +32,7 @@ export default async function handler(req, res) {
   const path = /^\/[a-z0-9/_-]{0,80}$/i.test(String(body.path || '')) ? body.path : '/';
 
   if (body.action === 'token') {
-    if (tokenLimited(ip)) return sendJson(res, 429, { error: 'rate_limited' });
+    if (tokenLimited(ip) || dailyLimited('all')) return sendJson(res, 429, { error: 'rate_limited' });
     try {
       return sendJson(res, 200, await createLiveToken({ lang, path }));
     } catch (err) {

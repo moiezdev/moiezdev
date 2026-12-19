@@ -7,8 +7,10 @@
  * (liveConnectConstraints), so it can't be reused as a general-purpose AI key.
  * Tool calls (search_knowledge, get_project) come back to /api/live.
  *
- * Use a Gemini key on the PAID tier: on the free tier Google may use the
- * visitor's voice and words to improve its products.
+ * Runs on the free Gemini tier by default (Moiz's choice, 2026-12-19): there Google
+ * may use the visitor's voice and words to improve its products. To protect the
+ * free quota, calls last at most 5 minutes and tokens are rate limited per visitor
+ * and per day (LIVE_DAILY_CALLS, default 60 per server instance).
  * Env: LIVE_VOICE_ENABLED=1 and GEMINI_API_KEY; optional LIVE_MODEL, LIVE_VOICE.
  */
 import { buildSystemPrompt } from '../../src/lib/systemPrompt.js';
@@ -50,7 +52,7 @@ export function liveSystemInstruction({ lang = 'en', path = '/' } = {}) {
     .join('\n\n');
 }
 
-/** Mint a single-use token (one session, must start within 1 minute, lasts 15 minutes). */
+/** Mint a single-use token (one session, must start within 1 minute, lasts 6 minutes: calls are capped at 5). */
 export async function createLiveToken({ lang, path }) {
   const now = Date.now();
   const config = {
@@ -69,7 +71,7 @@ export async function createLiveToken({ lang, path }) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({
       uses: 1,
-      expireTime: new Date(now + 15 * 60 * 1000).toISOString(),
+      expireTime: new Date(now + 6 * 60 * 1000).toISOString(),
       newSessionExpireTime: new Date(now + 60 * 1000).toISOString(),
       liveConnectConstraints: { model: `models/${liveModel()}`, config },
     }),
