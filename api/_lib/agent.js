@@ -102,6 +102,7 @@ export function overlap(a = '', b = '') {
 }
 
 export function splitSources(text = '') {
+  text = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/^[\s\S]*<\/think>/i, '');
   const m = text.match(/\n?\s*SOURCES?:\s*([^\n]*)\s*$/i);
   if (!m) return { reply: text.trim(), ids: null };
   const ids = m[1]

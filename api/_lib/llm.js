@@ -3,7 +3,7 @@
  *
  * Every provider here speaks the OpenAI chat format, so switching is config:
  *
- *   AI_CHAT_MODELS="groq:openai/gpt-oss-120b,groq:llama-3.3-70b-versatile,gemini:gemini-3.5-flash-lite"
+ *   AI_CHAT_MODELS="groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b,gemini:gemini-3.5-flash-lite"
  *
  * Models are tried in order until one answers. Default: Groq first (it keeps no
  * request data by default), Google Gemini as the fallback. To move to a paid
@@ -22,7 +22,7 @@ export const PROVIDERS = {
   openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', keyEnv: 'OPENROUTER_API_KEY' },
 };
 
-const DEFAULT_CHAT_MODELS = 'groq:openai/gpt-oss-120b,groq:llama-3.3-70b-versatile,groq:openai/gpt-oss-20b,gemini:gemini-3.5-flash-lite';
+const DEFAULT_CHAT_MODELS = 'groq:openai/gpt-oss-120b,groq:qwen/qwen3.8-27b,groq:openai/gpt-oss-20b,gemini:gemini-3.5-flash-lite';
 
 export const DEFAULT_EMBEDDING_MODEL = 'gemini-embedding-001';
 export const EMBEDDING_DIMS = 768;
