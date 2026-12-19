@@ -27,7 +27,7 @@ import { createRedactor } from './redact.js';
 import { search } from './rag/retriever.js';
 
 const MAX_TOOL_ROUNDS = 3;
-const FIRST_K = 6;
+const FIRST_K = 4;
 const SOURCE_LABEL = { site: 'Portfolio', cv: 'CV', linkedin: 'LinkedIn', github: 'GitHub' };
 
 const TOOLS = [

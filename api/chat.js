@@ -12,7 +12,7 @@
  */
 import { runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
-import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError } from './_lib/llm.js';
+import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError, recentUpstreamErrors } from './_lib/llm.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
 import { notifyChat, notifyLead, telegramConfigured } from './_lib/telegram.js';
 
@@ -33,7 +33,7 @@ export default async function handler(req, res) {
       embeddingsConfigured: embeddingsConfigured(),
       telegramConfigured: telegramConfigured(),
       knowledge: knowledgeInfo(),
-      ...(lastUpstreamError.status ? { lastUpstreamError } : {}),
+      ...(lastUpstreamError.status ? { lastUpstreamError, recentUpstreamErrors } : {}),
     });
   }
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });

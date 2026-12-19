@@ -22,7 +22,7 @@ export const PROVIDERS = {
   openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', keyEnv: 'OPENROUTER_API_KEY' },
 };
 
-const DEFAULT_CHAT_MODELS = 'groq:openai/gpt-oss-120b,groq:llama-3.3-70b-versatile,gemini:gemini-3.5-flash-lite';
+const DEFAULT_CHAT_MODELS = 'groq:openai/gpt-oss-120b,groq:llama-3.3-70b-versatile,groq:openai/gpt-oss-20b,gemini:gemini-3.5-flash-lite';
 
 export const DEFAULT_EMBEDDING_MODEL = 'gemini-embedding-001';
 export const EMBEDDING_DIMS = 768;
@@ -48,6 +48,8 @@ export const embeddingsConfigured = () => Boolean(keyFor('gemini'));
 
 /** Last upstream failure on this instance (status + short reason), for the health check. */
 export const lastUpstreamError = { at: null, model: null, status: null, reason: null };
+/** The last few upstream failures, newest first (shown by GET /api/chat). */
+export const recentUpstreamErrors = [];
 
 export class UpstreamError extends Error {
   constructor(status, detail, model = null) {
@@ -62,6 +64,8 @@ export class UpstreamError extends Error {
         /* not JSON */
       }
       Object.assign(lastUpstreamError, { at: new Date().toISOString(), model, status, reason });
+      recentUpstreamErrors.unshift({ ...lastUpstreamError });
+      recentUpstreamErrors.length = Math.min(recentUpstreamErrors.length, 6);
     }
   }
 }
