@@ -1783,7 +1783,8 @@ function buildContext(question = "", { path = "/", previousQuestion = "", compac
     experience: experience_default.map((job) => ({
       title: job.title,
       company: job.company,
-      period: job.period,
+      // TODO(moiez): ACCIONA start date differs between site (Jan 2024) and CV/LinkedIn (Oct 2022); don't state it until confirmed
+      period: job.id === "accoina" ? "until Feb 2025 (start date not stated)" : job.period,
       location: job.location,
       current: Boolean(job.current),
       summary: job.summary,
