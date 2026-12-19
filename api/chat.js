@@ -1,7 +1,8 @@
 /**
  * Portfolio assistant chat endpoint (Vercel serverless function).
  *
- * POST { question, history?, lang?, path? } → { reply, sources, truncated }
+ * POST { question, history?, lang?, path?, sid? } → { reply, sources, truncated }
+ *      Each exchange (and any lead) is also sent to Telegram when configured.
  * GET  → health: whether the AI key is set and what the knowledge base holds.
  *
  * The OpenRouter key stays on the server. Facts come only from the server-side
@@ -13,6 +14,7 @@ import { runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
 import { apiKey, lastUpstreamError } from './_lib/openrouter.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
+import { notifyChat, notifyLead, telegramConfigured } from './_lib/telegram.js';
 
 // room for a pasted job description
 const MAX_QUESTION = 3000;
@@ -27,6 +29,7 @@ export default async function handler(req, res) {
     return sendJson(res, 200, {
       ok: true,
       aiConfigured: Boolean(apiKey()),
+      telegramConfigured: telegramConfigured(),
       knowledge: knowledgeInfo(),
       ...(lastUpstreamError.status ? { lastUpstreamError } : {}),
     });
@@ -52,11 +55,25 @@ export default async function handler(req, res) {
     .slice(-MAX_HISTORY)
     .map((m) => ({ role: m.role, content: clip(m.content, MAX_HISTORY_ITEM) }));
 
+  // for the Telegram log: country (not IP), page, language and a random per-chat id from the browser
+  const meta = {
+    lang,
+    path,
+    country: String(req.headers['x-vercel-ip-country'] || '').toUpperCase().slice(0, 2),
+    sid: /^[a-z0-9]{4,12}$/i.test(String(body.sid || '')) ? body.sid : '',
+  };
+
   try {
-    const { reply, sources, truncated } = await runAgent({ question, history, lang, path });
+    const { reply, sources, truncated, leads = [] } = await runAgent({ question, history, lang, path });
+    // awaited (2.5s cap each) because a serverless function can be frozen right after it responds
+    await Promise.all([
+      notifyChat({ question, reply, sources, meta }),
+      ...leads.map((lead) => notifyLead({ lead, question, meta })),
+    ]);
     return sendJson(res, 200, { reply, sources, truncated });
   } catch (err) {
     console.warn('chat failed:', err.message);
+    await notifyChat({ question, reply: `(no answer: ${err.message.slice(0, 120)})`, meta });
     return sendJson(res, 502, { error: 'upstream_failed' });
   }
 }

@@ -614,6 +614,7 @@ const ChatBot = () => {
                 </svg>
               </button>
             </div>
+            <p className="mt-1.5 px-2 text-center text-[11px] text-label-3">{t(lang, 'chat.logNotice')}</p>
           </form>
         </div>
       )}

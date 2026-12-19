@@ -245,6 +245,7 @@
       "rateLimited": "You're asking faster than I can keep up — give it a minute, or reach Moieez directly on the [[nav:/contact|Contact page]].",
       "newChat": "New chat",
       "sources": "From",
+      "logNotice": "Chats are saved without your IP so Moieez can read them and improve answers.",
       "sugg": {
         "moreAbout": "More about {{name}}",
         "stackOf": "Tech stack of {{name}}",
@@ -791,6 +792,7 @@
       "rateLimited": "أسئلتك أسرع مما أستطيع مواكبته — انتظر دقيقة، أو تواصل مع معيز مباشرة عبر [[nav:/contact|صفحة التواصل]].",
       "newChat": "محادثة جديدة",
       "sources": "المصدر",
+      "logNotice": "تُحفظ المحادثات دون عنوان IP ليطّلع عليها معيز ويحسّن الإجابات.",
       "sugg": {
         "moreAbout": "المزيد عن {{name}}",
         "stackOf": "التقنيات المستخدمة في {{name}}",

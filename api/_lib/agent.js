@@ -6,7 +6,8 @@
  * 2. KNOWLEDGE: chunks retrieved for the question by the hybrid retriever,
  *    before the model is called (so even models without tool support answer
  *    from real excerpts).
- * 3. Tools: the model can search again (different words, one source, each
+ * 3. Tools: the model can save a visitor's contact details (sent to Telegram),
+ *    search again (different words, one source, each
  *    requirement of a pasted job description) or open a project in full, for
  *    up to MAX_TOOL_ROUNDS rounds, then answers.
  *
@@ -46,6 +47,27 @@ const TOOLS = [
   {
     type: 'function',
     function: {
+      name: 'save_lead',
+      description:
+        "Pass a visitor's contact details to Moieez (he gets them instantly). Call only after the visitor has given an email or phone number and agreed to be contacted.",
+      parameters: {
+        type: 'object',
+        properties: {
+          type: { type: 'string', enum: ['recruiter', 'client', 'other'] },
+          name: { type: 'string' },
+          email: { type: 'string' },
+          phone: { type: 'string' },
+          company: { type: 'string' },
+          about: { type: 'string', description: 'The role, or the project, in a few words.' },
+          wants: { type: 'string', description: 'What they want next, e.g. "a call this week", "send CV", "quote".' },
+        },
+        required: ['type'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
       name: 'get_project',
       description: 'Full detail of one portfolio project by its id (the part after /works/ in PROFILE.allProjects paths).',
       parameters: {
@@ -71,7 +93,31 @@ export function splitSources(text = '') {
   return { reply: text.slice(0, m.index).trim(), ids };
 }
 
-async function runTool(name, args, seen) {
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
+const PHONE = /^\+?[\d\s().-]{7,20}$/;
+
+function cleanLead(args) {
+  const field = (k, n = 200) => String(args[k] ?? '').trim().slice(0, n) || undefined;
+  const lead = {
+    type: ['recruiter', 'client', 'other'].includes(args.type) ? args.type : 'other',
+    name: field('name', 100),
+    email: EMAIL.test(field('email') || '') ? field('email') : undefined,
+    phone: PHONE.test(field('phone', 30) || '') ? field('phone', 30) : undefined,
+    company: field('company', 120),
+    about: field('about', 300),
+    wants: field('wants', 200),
+  };
+  return lead.email || lead.phone ? lead : null;
+}
+
+async function runTool(name, args, seen, leads) {
+  if (name === 'save_lead') {
+    const lead = cleanLead(args);
+    if (!lead) return 'Not saved: needs a valid email or phone number. Ask the visitor for one.';
+    if (leads.length >= 2) return 'Already saved for this message.';
+    leads.push(lead);
+    return 'Saved. Moieez has been notified and will get back to them directly. Thank the visitor briefly; do not repeat the details back.';
+  }
   if (name === 'search_knowledge') {
     const chunks = await search(String(args.query || '').slice(0, 200), { k: 5, source: args.source });
     for (const c of chunks) seen.set(c.id, c);
@@ -111,7 +157,7 @@ function sourcesFor(ids, seen, fallback) {
 
 /**
  * @param {{ question: string, history: {role: 'user'|'assistant', content: string}[], lang: 'en'|'ar', path: string }} input
- * @returns {Promise<{ reply: string, sources: object[], truncated: boolean, model: string, toolCalls: number }>}
+ * @returns {Promise<{ reply: string, sources: object[], truncated: boolean, model: string, toolCalls: number, leads: object[] }>}
  */
 export async function runAgent({ question, history = [], lang = 'en', path = '/' }) {
   const previousQuestion = [...history].reverse().find((m) => m.role === 'user')?.content || '';
@@ -138,6 +184,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
     const messages = [...base];
     let useTools = true;
     let toolCalls = 0;
+    const leads = [];
     try {
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
         const lastRound = round === MAX_TOOL_ROUNDS;
@@ -157,7 +204,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
           messages.push({ role: 'assistant', content: message.content || '', tool_calls: calls });
           for (const call of calls.slice(0, 4)) {
             toolCalls++;
-            const output = await runTool(call.function?.name, parseArgs(call.function?.arguments), seen);
+            const output = await runTool(call.function?.name, parseArgs(call.function?.arguments), seen, leads);
             messages.push({ role: 'tool', tool_call_id: call.id, content: output.slice(0, 6000) });
           }
           continue;
@@ -170,6 +217,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
           truncated: finishReason === 'length',
           model,
           toolCalls,
+          leads,
         };
       }
     } catch (err) {
