@@ -58,7 +58,7 @@ import {
 } from 'react-icons/md';
 import { RiBearSmileLine } from 'react-icons/ri';
 import { BiData } from 'react-icons/bi';
-import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic } from 'react-icons/si';
+import { SiPhp, SiLaravel, SiJira, SiTrello, SiPrisma, SiGithubcopilot, SiDocker, SiAnthropic, SiGooglegemini } from 'react-icons/si';
 
 export const skillIcons = {
   'Product Ownership': { Icon: MdOutlineInventory2, color: '#ffff00' },
@@ -100,6 +100,9 @@ export const skillIcons = {
   Docker: { Icon: SiDocker, color: '#2496ED' },
   OpenRouter: { Icon: MdSmartToy, color: '#ffff00' },
   DeepSeek: { Icon: MdSmartToy, color: '#4D6BFE' },
+  Groq: { Icon: MdSmartToy, color: '#F55036' },
+  Gemini: { Icon: SiGooglegemini, color: '#8E75B2' },
+  RAG: { Icon: MdSmartToy, color: '#22C55E' },
   'Agentic AI': { Icon: MdSmartToy, color: '#ffff00' },
   Cursor: { Icon: MdSmartToy, color: '#FFFFFF' },
   Claude: { Icon: SiAnthropic, color: '#D4A27F' },

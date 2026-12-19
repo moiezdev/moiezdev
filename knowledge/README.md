@@ -14,7 +14,7 @@ indexed at build time into `api/_lib/knowledge.mjs` (generated, committed).
 Then rebuild the index:
 
 ```bash
-node --env-file=.env scripts/build-knowledge.mjs   # with embeddings
+node --env-file=.env scripts/build-knowledge.mjs   # with embeddings (needs GEMINI_API_KEY)
 npm run knowledge                                  # keyword-only if no key in the shell
 ```
 
@@ -34,10 +34,21 @@ people's sites) and repos whose README is out of date.
    rounds, then answers and lists the chunk ids it used. The chat shows those as
    "From" chips under the reply.
 
-Embeddings use OpenRouter's `/embeddings` endpoint with the same
-`OPENROUTER_API_KEY` (default `openai/text-embedding-3-small`, cut to 512
-dimensions). Only chunks whose text changed are re-embedded. Without a key the
-assistant still works on keyword search.
+Embeddings use Google Gemini (`gemini-embedding-001`, 768 dimensions,
+`GEMINI_API_KEY`). Only chunks whose text changed are re-embedded. Without a
+key the assistant still works on keyword search.
+
+## Privacy
+
+- Chat runs on Groq first (keeps no request data by default; turn on Zero Data
+  Retention in its console), Gemini only as fallback. Order is
+  `AI_CHAT_MODELS` in `api/_lib/llm.js`.
+- Visitors' emails, phone numbers and profile links are replaced with
+  placeholders before any model call (`api/_lib/redact.js`). `save_lead`
+  restores them only for the Telegram lead alert.
+- The visitor's own words are searched with keywords only. Only the short
+  search queries the model writes are embedded.
+- No IP or visitor id is sent to any AI provider.
 
 The corpus is ~100 chunks, so it lives in memory inside the function: no vector
 database to host, pay for or keep in sync. Move to one (pgvector, Upstash

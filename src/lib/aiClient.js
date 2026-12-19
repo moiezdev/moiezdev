@@ -1,6 +1,6 @@
 /**
  * Browser side of the assistant: talks to our own /api/chat function, which
- * holds the OpenRouter key and runs the RAG agent server-side.
+ * holds the AI keys and runs the RAG agent server-side.
  */
 const AI_FAIL_FALLBACK =
   "Sorry, I got a bit stuck on that one. Mind trying again in a moment? Or you can reach Moieez directly on the [[nav:/contact|Contact page]].";

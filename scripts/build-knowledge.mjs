@@ -7,8 +7,8 @@
  *   linkedin knowledge/sources/linkedin.md (from scripts/import-linkedin.mjs, optional)
  *   github   knowledge/sources/github.json (from scripts/ingest-github.mjs)
  *
- * Each source is split into small chunks. With OPENROUTER_API_KEY set, every
- * chunk also gets an embedding; vectors whose text hasn't changed are reused
+ * Each source is split into small chunks. With GEMINI_API_KEY set, every
+ * chunk also gets an embedding (Gemini, gemini-embedding-001, 768 dims); vectors whose text hasn't changed are reused
  * from the previous build, so a rebuild only pays for what changed.
  * Without a key the base still works with keyword search alone.
  */
@@ -18,7 +18,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
-import { embed, embeddingModel, apiKey, EMBEDDING_DIMS } from '../api/_lib/openrouter.js';
+import { embed, embeddingModel, embeddingsConfigured, EMBEDDING_DIMS } from '../api/_lib/llm.js';
 
 const ROOT = new URL('..', import.meta.url);
 const OUT = new URL('api/_lib/knowledge.mjs', ROOT);
@@ -178,17 +178,17 @@ async function addEmbeddings(chunks) {
   }
   const todo = chunks.filter((c) => !c.vector);
   if (!todo.length) return { model, embedded: 0 };
-  if (!apiKey()) {
-    console.warn(`knowledge: no OPENROUTER_API_KEY, ${todo.length} chunks without embeddings (keyword search only)`);
+  if (!embeddingsConfigured()) {
+    console.warn(`knowledge: no GEMINI_API_KEY, ${todo.length} chunks without embeddings (keyword search only)`);
     for (const c of chunks) delete c.vector;
     return { model: null, embedded: 0 };
   }
   try {
-    for (let i = 0; i < todo.length; i += 64) {
-      const batch = todo.slice(i, i + 64);
+    for (let i = 0; i < todo.length; i += 50) {
+      const batch = todo.slice(i, i + 50);
       const vectors = await embed(
         batch.map((c) => `${c.title}\n${c.text}`),
-        { model, timeoutMs: 30000 },
+        { model, task: 'RETRIEVAL_DOCUMENT', timeoutMs: 30000 },
       );
       batch.forEach((c, j) => (c.vector = vectors[j].map((x) => Number(x.toFixed(5)))));
     }

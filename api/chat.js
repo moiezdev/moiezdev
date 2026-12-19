@@ -5,14 +5,14 @@
  *      Each exchange (and any lead) is also sent to Telegram when configured.
  * GET  → health: whether the AI key is set and what the knowledge base holds.
  *
- * The OpenRouter key stays on the server. Facts come only from the server-side
+ * AI keys (Groq, Gemini, optionally OpenRouter) stay on the server; see api/_lib/llm.js. Facts come only from the server-side
  * knowledge base (api/_lib/knowledge.mjs) and site data, never from the request,
  * and the system prompt, models and token limits are fixed here, so the
  * endpoint can't be used as a general-purpose LLM proxy. See api/_lib/agent.js.
  */
 import { runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
-import { apiKey, lastUpstreamError } from './_lib/openrouter.js';
+import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError } from './_lib/llm.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
 import { notifyChat, notifyLead, telegramConfigured } from './_lib/telegram.js';
 
@@ -28,14 +28,16 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     return sendJson(res, 200, {
       ok: true,
-      aiConfigured: Boolean(apiKey()),
+      aiConfigured: aiConfigured(),
+      chatModels: chatModels().map((m) => m.id),
+      embeddingsConfigured: embeddingsConfigured(),
       telegramConfigured: telegramConfigured(),
       knowledge: knowledgeInfo(),
       ...(lastUpstreamError.status ? { lastUpstreamError } : {}),
     });
   }
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
-  if (!apiKey()) return sendJson(res, 503, { error: 'not_configured' });
+  if (!aiConfigured()) return sendJson(res, 503, { error: 'not_configured' });
   if (rateLimited(clientIp(req))) return sendJson(res, 429, { error: 'rate_limited' });
 
   let body;

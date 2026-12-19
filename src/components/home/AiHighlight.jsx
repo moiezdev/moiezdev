@@ -64,7 +64,7 @@ const AiHighlight = () => {
               <Chevron />
             </Link>
           </Item>
-          <Item icon={MdOutlineChatBubbleOutline} title={t('ai.botTitle', { name: BOT_NAME })} body={t('ai.botBody', { name: BOT_NAME })} tags={['OpenRouter', 'DeepSeek']}>
+          <Item icon={MdOutlineChatBubbleOutline} title={t('ai.botTitle', { name: BOT_NAME })} body={t('ai.botBody', { name: BOT_NAME })} tags={['RAG', 'Groq', 'Gemini']}>
             <button type="button" onClick={openBotfolio} className="link-arrow text-[15px] cursor-pointer">
               {t('ai.botCta', { name: BOT_NAME })}
               <Chevron />

@@ -2,7 +2,7 @@
  * Hybrid retriever over the portfolio knowledge base (api/_lib/knowledge.mjs).
  *
  * - BM25 keyword search always runs (no network, works without any key).
- * - When the knowledge base has embeddings and the query can be embedded, a
+ * - When the knowledge base has embeddings and the query may be embedded, a
  *   cosine search runs too, and the two rankings are fused with Reciprocal
  *   Rank Fusion. Embeddings make Arabic and loosely-worded questions match.
  *
@@ -10,7 +10,7 @@
  * database to run, pay for or keep in sync.
  */
 import knowledge from '../knowledge.mjs';
-import { embed } from '../openrouter.js';
+import { embed } from '../llm.js';
 import { tokenize } from './text.js';
 
 const K1 = 1.2;
@@ -81,7 +81,7 @@ const queryVectors = new Map();
 async function queryVector(query) {
   const key = query.trim().toLowerCase();
   if (queryVectors.has(key)) return queryVectors.get(key);
-  const [v] = await embed([query], { timeoutMs: 4000 });
+  const [v] = await embed([query], { task: 'RETRIEVAL_QUERY', timeoutMs: 4000 });
   if (queryVectors.size > 200) queryVectors.clear();
   queryVectors.set(key, v);
   return v;
@@ -89,10 +89,11 @@ async function queryVector(query) {
 
 /**
  * @param {string} query
- * @param {{ k?: number, source?: string, kind?: string, exclude?: Set<string> }} [options]
+ * @param {{ k?: number, source?: string, kind?: string, exclude?: Set<string>, embedQuery?: boolean }} [options]
+ *   embedQuery: false keeps the query text off the embedding provider (keyword search only).
  * @returns {Promise<{ id: string, source: string, kind: string, title: string, url?: string, text: string, score: number }[]>}
  */
-export async function search(query, { k = 6, source, kind, exclude } = {}) {
+export async function search(query, { k = 6, source, kind, exclude, embedQuery = true } = {}) {
   const { docs, hasVectors } = getIndex();
   if (!docs.length || !String(query).trim()) return [];
   const allowed = (d) =>
@@ -101,7 +102,7 @@ export async function search(query, { k = 6, source, kind, exclude } = {}) {
     !(exclude && exclude.has(d.id));
 
   const rankings = [bm25(query, allowed).slice(0, 40)];
-  if (hasVectors) {
+  if (hasVectors && embedQuery) {
     try {
       rankings.push(cosine(await queryVector(query), allowed).slice(0, 40));
     } catch (err) {

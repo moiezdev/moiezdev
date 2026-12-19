@@ -245,7 +245,7 @@
       "rateLimited": "You're asking faster than I can keep up — give it a minute, or reach Moieez directly on the [[nav:/contact|Contact page]].",
       "newChat": "New chat",
       "sources": "From",
-      "logNotice": "Chats are saved without your IP so Moieez can read them and improve answers.",
+      "logNotice": "Chats are saved without your IP. Emails and phone numbers are removed before your message reaches the AI (Groq, with Google Gemini as backup).",
       "sugg": {
         "moreAbout": "More about {{name}}",
         "stackOf": "Tech stack of {{name}}",
@@ -455,7 +455,7 @@
       "twlmTitle": "Smart menu search · TWLM-POS",
       "twlmBody": "Led the OpenRouter AI (DeepSeek) integration that powers smart menu search and AI-based analysis of restaurant data.",
       "botTitle": "{{name}} · this site",
-      "botBody": "{{name}}, the assistant on this site, answers questions about my work from my CV, GitHub and site data, using a RAG agent on OpenRouter (DeepSeek).",
+      "botBody": "{{name}}, the assistant on this site, answers questions about my work from my CV, GitHub and site data, using a RAG agent on Groq and Gemini.",
       "botCta": "Ask {{name}}"
     },
     "a11y": {
@@ -792,7 +792,7 @@
       "rateLimited": "أسئلتك أسرع مما أستطيع مواكبته — انتظر دقيقة، أو تواصل مع معيز مباشرة عبر [[nav:/contact|صفحة التواصل]].",
       "newChat": "محادثة جديدة",
       "sources": "المصدر",
-      "logNotice": "تُحفظ المحادثات دون عنوان IP ليطّلع عليها معيز ويحسّن الإجابات.",
+      "logNotice": "تُحفظ المحادثات دون عنوان IP. تُحذف عناوين البريد وأرقام الهواتف قبل وصول رسالتك إلى الذكاء الاصطناعي (Groq، وGoogle Gemini احتياطياً).",
       "sugg": {
         "moreAbout": "المزيد عن {{name}}",
         "stackOf": "التقنيات المستخدمة في {{name}}",
@@ -1002,7 +1002,7 @@
       "twlmTitle": "البحث الذكي في القوائم · TWLM",
       "twlmBody": "قدت دمج OpenRouter AI (DeepSeek) الذي يشغّل البحث الذكي في القوائم وتحليل بيانات المطاعم بالذكاء الاصطناعي.",
       "botTitle": "{{name}} · هذا الموقع",
-      "botBody": "{{name}} هو المساعد في هذا الموقع، يجيب عن الأسئلة حول عملي من سيرتي الذاتية وGitHub وبيانات الموقع، عبر وكيل RAG يعمل على OpenRouter (DeepSeek).",
+      "botBody": "{{name}} هو المساعد في هذا الموقع، يجيب عن الأسئلة حول عملي من سيرتي الذاتية وGitHub وبيانات الموقع، عبر وكيل RAG يعمل على Groq وGemini.",
       "botCta": "اسأل {{name}}"
     },
     "a11y": {

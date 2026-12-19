@@ -81,7 +81,7 @@ const PROJECTS = {
   botfolio: {
     title: 'Forge — AI Portfolio Assistant (RAG)',
     description:
-      'The AI assistant on moiez.dev: a RAG agent over my CV, GitHub and site data, on OpenRouter (DeepSeek), in English and Arabic.',
+      'The AI assistant on moiez.dev: a RAG agent over my CV, GitHub and site data, on Groq and Gemini, in English and Arabic.',
   },
   'design-dynamo': {
     title: 'Design Dynamo — Designer Portfolio',

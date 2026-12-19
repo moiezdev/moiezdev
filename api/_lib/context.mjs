@@ -33,7 +33,10 @@ var skills_default = [
       "Claude Code",
       "Cursor",
       "GitHub Copilot",
-      "LLM features"
+      "LLM features",
+      "RAG",
+      "Groq",
+      "Gemini"
     ]
   },
   {
@@ -1556,12 +1559,13 @@ var botfolio_default = {
       "An AI agent on every page of moiez.dev that answers visitors' questions about my experience, projects and skills, shows where each answer came from, and links to the right page.",
       "Retrieval-augmented: a knowledge base built at deploy time from the site's data, my CV and my public GitHub repos, chunked and embedded, searched with hybrid keyword (BM25) and embedding search fused by rank.",
       "Agentic: the model can search again with different words, or open a project in full, before it answers \u2014 useful for checking a pasted job description requirement by requirement.",
-      "Runs on OpenRouter (DeepSeek) in a Vercel serverless function; the key, prompt, models and limits stay on the server, with per-visitor rate and size limits. Answers in English and Arabic."
+      "Runs on Groq (gpt-oss-120b, Llama 3.3) with Google Gemini as backup, in a Vercel serverless function. Visitors' emails, phone numbers and profile links are replaced with placeholders before any AI call; keys, prompt and limits stay on the server. Answers in English, Arabic and Hindi."
     ]
   ],
   technologies: [
-    "OpenRouter",
-    "DeepSeek",
+    "RAG",
+    "Groq",
+    "Gemini",
     "React",
     "Node",
     "JavaScript",
@@ -1579,10 +1583,10 @@ var botfolio_default = {
       "Designed and built it end to end: the chat UI, the knowledge pipeline, the retriever, the agent and the serverless endpoint."
     ],
     architecture: [
-      "Build step: site data, CV and GitHub repos become ~100 chunks; changed chunks are embedded through OpenRouter (text-embedding-3-small, 512 dims) and stored with the function.",
+      "Build step: site data, CV and GitHub repos become ~100 chunks; changed chunks are embedded with Gemini (gemini-embedding-001, 768 dims) and stored with the function.",
       "Retrieval: BM25 keyword search plus cosine similarity, fused with Reciprocal Rank Fusion and weighted by source (site and CV above GitHub). In memory, no vector database.",
       "Agent: a compact profile and the top excerpts go into the prompt; the model can call search_knowledge and get_project for up to three rounds, then answers and lists the excerpts it used, shown as source chips.",
-      "OpenRouter with DeepSeek as the primary model and a fallback; per-IP rate limiting and limits on question and history length."
+      "Models are config: Groq first (no request data kept by default), Gemini as fallback, and a paid model can be put first later. Visitors' contact details are redacted before any model call and restored only for lead alerts. Per-IP rate limiting and limits on question and history length."
     ],
     challenges: [
       "Keeping answers factual: the bot only answers from retrieved excerpts, prefers the site and CV when sources disagree, and says so when it doesn't know."

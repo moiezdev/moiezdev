@@ -11,12 +11,19 @@
  *    requirement of a pasted job description) or open a project in full, for
  *    up to MAX_TOOL_ROUNDS rounds, then answers.
  *
+ * Privacy: visitors' emails, phone numbers and profile links are replaced with
+ * placeholders before any model sees them (see redact.js); save_lead swaps
+ * them back so the real details reach Moieez's Telegram. The visitor's own
+ * words are searched with keywords only; only the short queries the model
+ * writes itself are sent for embedding.
+ *
  * Returns the reply with its SOURCES line stripped, plus the sources used so
  * the chat can show where an answer came from.
  */
 import { buildSystemPrompt } from '../../src/lib/systemPrompt.js';
 import { BOT_NAME, buildContext, getProjectById, projectDetail } from './context.mjs';
-import { chatCompletion, chatModels, UpstreamError } from './openrouter.js';
+import { chatCompletion, chatModels, UpstreamError } from './llm.js';
+import { createRedactor } from './redact.js';
 import { search } from './rag/retriever.js';
 
 const MAX_TOOL_ROUNDS = 3;
@@ -110,9 +117,9 @@ function cleanLead(args) {
   return lead.email || lead.phone ? lead : null;
 }
 
-async function runTool(name, args, seen, leads) {
+async function runTool(name, args, seen, leads, restore) {
   if (name === 'save_lead') {
-    const lead = cleanLead(args);
+    const lead = cleanLead(Object.fromEntries(Object.entries(args).map(([k, v]) => [k, restore(v)])));
     if (!lead) return 'Not saved: needs a valid email or phone number. Ask the visitor for one.';
     if (leads.length >= 2) return 'Already saved for this message.';
     leads.push(lead);
@@ -160,12 +167,17 @@ function sourcesFor(ids, seen, fallback) {
  * @returns {Promise<{ reply: string, sources: object[], truncated: boolean, model: string, toolCalls: number, leads: object[] }>}
  */
 export async function runAgent({ question, history = [], lang = 'en', path = '/' }) {
+  const { redact, restore } = createRedactor();
+  history = history.map((m) => ({ ...m, content: redact(m.content) }));
+  question = redact(question);
+
   const previousQuestion = [...history].reverse().find((m) => m.role === 'user')?.content || '';
   const profile = buildContext(question, { path, previousQuestion, compact: true });
 
   // short follow-ups ("and the backend?") search with the previous question too
   const query = question.length < 40 && previousQuestion ? `${previousQuestion} ${question}` : question;
-  const first = await search(query, { k: FIRST_K });
+  // keyword search only: the visitor's own words never go to the embedding provider
+  const first = await search(query, { k: FIRST_K, embedQuery: false });
   const seen = new Map(first.map((c) => [c.id, c]));
 
   const system = [
@@ -180,7 +192,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
   const base = [{ role: 'system', content: system }, ...history, { role: 'user', content: question }];
 
   let lastError;
-  for (const model of chatModels()) {
+  for (const target of chatModels()) {
     const messages = [...base];
     let useTools = true;
     let toolCalls = 0;
@@ -190,21 +202,21 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
         const lastRound = round === MAX_TOOL_ROUNDS;
         let result;
         try {
-          result = await chatCompletion({ model, messages, tools: useTools && !lastRound ? TOOLS : undefined, maxTokens: 650 });
+          result = await chatCompletion(target, { messages, tools: useTools && !lastRound ? TOOLS : undefined, maxTokens: 650 });
         } catch (err) {
           // some fallback models reject tools: retry the same round without them
           if (useTools && err instanceof UpstreamError && err.status === 400) {
             useTools = false;
-            result = await chatCompletion({ model, messages, maxTokens: 650 });
+            result = await chatCompletion(target, { messages, maxTokens: 650 });
           } else throw err;
         }
         const { message, finishReason } = result;
         const calls = message.tool_calls || [];
         if (calls.length && !lastRound) {
-          messages.push({ role: 'assistant', content: message.content || '', tool_calls: calls });
+          messages.push({ role: 'assistant', content: message.content || '', tool_calls: calls.map(({ id, type, function: fn }) => ({ id, type: type || 'function', function: { name: fn?.name, arguments: typeof fn?.arguments === 'string' ? fn.arguments : JSON.stringify(fn?.arguments || {}) } })) });
           for (const call of calls.slice(0, 4)) {
             toolCalls++;
-            const output = await runTool(call.function?.name, parseArgs(call.function?.arguments), seen, leads);
+            const output = await runTool(call.function?.name, parseArgs(call.function?.arguments), seen, leads, restore);
             messages.push({ role: 'tool', tool_call_id: call.id, content: output.slice(0, 6000) });
           }
           continue;
@@ -215,14 +227,14 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
           reply,
           sources: sourcesFor(ids, seen, first.slice(0, 2)),
           truncated: finishReason === 'length',
-          model,
+          model: target.id,
           toolCalls,
           leads,
         };
       }
     } catch (err) {
       lastError = err;
-      console.warn(`agent: model ${model} failed:`, err.message);
+      console.warn(`agent: ${target.id} failed:`, err.message);
     }
   }
   throw lastError || new UpstreamError(502, 'no reply');
