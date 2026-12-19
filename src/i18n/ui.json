@@ -227,7 +227,7 @@
       ]
     },
     "chat": {
-      "welcome": "Hey, I'm BotFolio! I know Moieez's work inside out. Hiring, or got a project in mind? I can give you the quick overview, check him against a job description you paste, or show you his best work.",
+      "welcome": "Hey, I'm Forge! I know Moieez's work inside out. Hiring, or got a project in mind? I can give you the quick overview, check him against a job description you paste, or show you his best work.",
       "thinking": "thinking…",
       "listening": "listening…",
       "speaking": "speaking…",
@@ -441,7 +441,7 @@
         "alt": "Jobs moving from waiting to active to completed in a BullMQ queue; one job fails and is retried.",
         "caption": "Notification and wallet-update jobs run in Redis-backed BullMQ workers, outside the request path. A failed job is retried instead of being lost."
       },
-      "askBot": "Ask BotFolio about this project",
+      "askBot": "Ask Forge about this project",
       "askBotQuestion": "What stack was used in {{name}}, and how was it built?",
       "year": "Year",
       "aiFeatures": "AI features",
@@ -454,7 +454,7 @@
       "twlmTitle": "Smart menu search · TWLM-POS",
       "twlmBody": "Led the OpenRouter AI (DeepSeek) integration that powers smart menu search and AI-based analysis of restaurant data.",
       "botTitle": "{{name}} · this site",
-      "botBody": "{{name}}, the assistant on this site, answers questions about my work through a server-side OpenRouter (DeepSeek) endpoint.",
+      "botBody": "{{name}}, the assistant on this site, answers questions about my work from my CV, GitHub and site data, using a RAG agent on OpenRouter (DeepSeek).",
       "botCta": "Ask {{name}}"
     },
     "a11y": {
@@ -773,7 +773,7 @@
       ]
     },
     "chat": {
-      "welcome": "أهلاً! أنا BotFolio، وأعرف أعمال معيز جيداً. تبحث عن موظف، أم لديك فكرة مشروع؟ يسعدني أن أعطيك لمحة سريعة، أو أطابقه مع وصف وظيفي تلصقه هنا، أو أعرض لك أبرز أعماله.",
+      "welcome": "أهلاً! أنا Forge، وأعرف أعمال معيز جيداً. تبحث عن موظف، أم لديك فكرة مشروع؟ يسعدني أن أعطيك لمحة سريعة، أو أطابقه مع وصف وظيفي تلصقه هنا، أو أعرض لك أبرز أعماله.",
       "thinking": "يفكر…",
       "listening": "يستمع…",
       "speaking": "يتحدث…",
@@ -987,7 +987,7 @@
         "alt": "مهام تنتقل من الانتظار إلى التنفيذ ثم الاكتمال في طابور BullMQ، وتفشل مهمة مرة ثم يُعاد تنفيذها.",
         "caption": "تعمل مهام الإشعارات وتحديث المحافظ في عمّال BullMQ مدعومين بـ Redis، خارج مسار الطلب. وتُعاد المهمة الفاشلة بدلاً من أن تضيع."
       },
-      "askBot": "اسأل BotFolio عن هذا المشروع",
+      "askBot": "اسأل Forge عن هذا المشروع",
       "askBotQuestion": "ما التقنيات المستخدمة في {{name}}، وكيف بُني؟",
       "year": "السنة",
       "aiFeatures": "ميزات الذكاء الاصطناعي",
@@ -1000,7 +1000,7 @@
       "twlmTitle": "البحث الذكي في القوائم · TWLM",
       "twlmBody": "قدت دمج OpenRouter AI (DeepSeek) الذي يشغّل البحث الذكي في القوائم وتحليل بيانات المطاعم بالذكاء الاصطناعي.",
       "botTitle": "{{name}} · هذا الموقع",
-      "botBody": "{{name}} هو المساعد في هذا الموقع، يجيب عن الأسئلة حول عملي عبر خادم يتصل بـ OpenRouter (DeepSeek).",
+      "botBody": "{{name}} هو المساعد في هذا الموقع، يجيب عن الأسئلة حول عملي من سيرتي الذاتية وGitHub وبيانات الموقع، عبر وكيل RAG يعمل على OpenRouter (DeepSeek).",
       "botCta": "اسأل {{name}}"
     },
     "a11y": {

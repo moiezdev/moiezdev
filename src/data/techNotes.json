@@ -46,12 +46,12 @@
       "ar": "بطاقات الولاء والهدايا في TWLM"
     },
     "OpenRouter": {
-      "en": "Smart menu search at TWLM and this site's BotFolio",
-      "ar": "البحث الذكي في القوائم في TWLM ومساعد BotFolio في هذا الموقع"
+      "en": "Smart menu search at TWLM and this site's Forge assistant",
+      "ar": "البحث الذكي في القوائم في TWLM ومساعد Forge في هذا الموقع"
     },
     "DeepSeek": {
-      "en": "The model behind TWLM's menu search and BotFolio",
-      "ar": "النموذج وراء البحث في قوائم TWLM ومساعد BotFolio"
+      "en": "The model behind TWLM's menu search and the Forge assistant",
+      "ar": "النموذج وراء البحث في قوائم TWLM ومساعد Forge"
     },
     "MyFatoorah": {
       "en": "Gulf payment gateway at TWLM",

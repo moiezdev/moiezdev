@@ -49,7 +49,8 @@ export function tokenize(text = '') {
     .toLowerCase()
     .replace(/c#/g, ' csharp ')
     .replace(/\.(js|ts)\b/g, 'js')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[\u064B-\u065F\u0670]/g, '') // Arabic diacritics
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ') // \p{M} keeps Hindi (Devanagari) vowel signs inside words
     .split(' ');
   for (let t of raw) {
     if (!t || t.length < 2 || STOP.has(t)) continue;

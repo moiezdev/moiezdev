@@ -79,9 +79,9 @@ const PROJECTS = {
       'An AI chatbot on OpenRouter (DeepSeek) that answers questions about a client’s company and services and gives live support.',
   },
   botfolio: {
-    title: 'BotFolio — AI Portfolio Assistant',
+    title: 'Forge — AI Portfolio Assistant (RAG)',
     description:
-      'The AI assistant on moiez.dev: OpenRouter (DeepSeek) in a Vercel function, answering from site data in English and Arabic.',
+      'The AI assistant on moiez.dev: a RAG agent over my CV, GitHub and site data, on OpenRouter (DeepSeek), in English and Arabic.',
   },
   'design-dynamo': {
     title: 'Design Dynamo — Designer Portfolio',

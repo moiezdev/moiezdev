@@ -12,7 +12,7 @@ import WhenNear from '../ui/WhenNear';
 // the console's code loads only as it approaches the viewport
 const ApiConsole = lazy(() => import('./ApiConsole'));
 
-const BOT_NAME = chatbot.botName || 'BotFolio';
+const BOT_NAME = chatbot.botName || 'Forge';
 
 const Item = ({ icon, title, body, tags, children }) => {
   const Icon = icon;

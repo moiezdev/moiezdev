@@ -5,7 +5,7 @@ import { t } from '../i18n/content';
 
 const OFFLINE = {
   en: {
-    ai: "This chat is BotFolio — Moieez's OpenRouter (DeepSeek) portfolio guide. He also integrated the same stack into [[nav:/works/twlm-pos|TWLM - POS]] for smart menu search and restaurant-data analysis.",
+    ai: "This chat is Forge, Moieez's portfolio guide: a RAG agent over his CV, GitHub and site data on OpenRouter (DeepSeek). He also integrated the same stack into [[nav:/works/twlm-pos|TWLM - POS]] for smart menu search and restaurant-data analysis.",
     projects: 'Standouts include [[nav:/works/twlm-pos|TWLM - POS]] (~70% fewer support requests, ~64% faster APIs) and [[nav:/works/aa-tourism|AATourism]]. Want more on [[nav:/works|All works]]?',
     experience: 'Moieez has shipped product at TWLM, ACCIONA, SCM Borba and Creative Inter Tech — POS and payments, internal tools, SaaS and B2B travel platforms. See the full timeline on [[nav:/experience|Experience]].',
     stack: 'Moieez focuses on scalable SaaS and retail systems — React, Vue, Next.js, Node.js, NestJS — plus payments, wallets, booking engines, and OpenRouter AI. See [[nav:/about|About Moieez]] or real examples on [[nav:/works|All works]].',
@@ -15,7 +15,7 @@ const OFFLINE = {
     other: "Happy to help with anything about Moieez's work! I can walk you through his best projects on [[nav:/works|All works]], his [[nav:/experience|Experience]], or how to hire him or start a project via the [[nav:/contact|Contact page]].",
   },
   ar: {
-    ai: 'هذه المحادثة هي BotFolio — دليل معيز المبني على OpenRouter (DeepSeek). ودمج معيز التقنية نفسها في [[nav:/works/twlm-pos|TWLM - POS]] للبحث الذكي في القوائم وتحليل البيانات.',
+    ai: 'هذه المحادثة هي Forge، دليل معيز: وكيل RAG يعتمد على سيرته الذاتية وGitHub وبيانات الموقع عبر OpenRouter (DeepSeek). ودمج معيز التقنية نفسها في [[nav:/works/twlm-pos|TWLM - POS]] للبحث الذكي في القوائم وتحليل البيانات.',
     projects: 'من أبرز أعماله [[nav:/works/twlm-pos|TWLM - POS]] (خفض طلبات الدعم بنحو ٧٠٪ وتسريع الواجهات بنحو ٦٤٪) و[[nav:/works/aa-tourism|AATourism]]. المزيد في [[nav:/works|كل الأعمال]].',
     experience: 'عمل معيز على منتجات في TWLM وACCIONA وSCM Borba وCreative Inter Tech — نقاط البيع والمدفوعات والأدوات الداخلية والبرمجيات كخدمة ومنصات السفر. الخط الزمني الكامل في [[nav:/experience|الخبرة]].',
     stack: 'يركز معيز على أنظمة التجزئة والبرمجيات كخدمة القابلة للتوسع — React وVue وNext.js وNode.js وNestJS — إضافة إلى المدفوعات والمحافظ وأنظمة الحجز وOpenRouter AI. اطلع على [[nav:/about|نبذة عن معيز]] أو [[nav:/works|كل الأعمال]].',
@@ -50,8 +50,8 @@ export function smallTalk(question = '', lang = 'en') {
     .trim();
   if (!q || q.split(' ').length > 4) return null;
   const r = SMALL_TALK[lang === 'ar' ? 'ar' : 'en'];
-  if (/^(hi+|hey+|hello+|hiya|yo|sup|howdy|good (morning|afternoon|evening)|salam|assalam[ou] ?alaikum|مرحبا|مرحباً|السلام عليكم|سلام|اهلا|أهلا|هلا)( there| bot| botfolio)?$/.test(q)) return r.greet;
-  if (/^(thanks?|thank you( so much)?|thx|ty|cheers|great thanks|ok thanks|شكرا|شكراً|مشكور)$/.test(q)) return r.thanks;
+  if (/^(hi+|hey+|hello+|hiya|yo|sup|howdy|good (morning|afternoon|evening)|salam|assalam[ou] ?alaikum|مرحبا|مرحباً|السلام عليكم|سلام|اهلا|أهلا|هلا|namaste|namaskar|नमस्ते|नमस्कार|आदाब)( there| bot| botfolio| forge)?$/.test(q)) return r.greet;
+  if (/^(thanks?|thank you( so much)?|thx|ty|cheers|great thanks|ok thanks|شكرا|شكراً|مشكور|shukriya|dhanyavad|धन्यवाद|शुक्रिया)$/.test(q)) return r.thanks;
   if (/^(bye|goodbye|see you|see ya|later|مع السلامة|وداعا|وداعاً)$/.test(q)) return r.bye;
   return null;
 }
@@ -61,7 +61,7 @@ function localFallback(question = '', lang = 'en') {
   const q = question.toLowerCase().trim();
   const r = OFFLINE[lang === 'ar' ? 'ar' : 'en'];
 
-  if (/\bai\b|chatbot|botfolio|openrouter|deepseek|agent|ذكاء/.test(q)) return prepareBotReply(r.ai);
+  if (/\bai\b|chatbot|botfolio|forge|\brag\b|openrouter|deepseek|agent|ذكاء/.test(q)) return prepareBotReply(r.ai);
   if (/hire|hiring|recruit|role|position|available|availability|iqama|visa|open to|cv|resume|pitch|توظيف|توظ|أوظ|نوظ|وظيفة|متاح|إقامة|سيرة/.test(q)) return prepareBotReply(r.hire);
   if (/client|my (app|business|startup|company)|build (me|an?|my)|quote|proposal|freelance|contract|i have a project|i need|مشروعي|عندي مشروع|لدي مشروع|لديّ مشروع|كيف نبدأ|أحتاج|تطبيق|عرض سعر|يبني لي|بناء شيء/.test(q)) return prepareBotReply(r.client);
   if (/project|work|built|portfolio|show|مشروع|مشاريع|أعمال/.test(q)) return prepareBotReply(r.projects);

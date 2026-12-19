@@ -203,7 +203,7 @@ var contacts_default = [
 
 // src/data/chatbot.json
 var chatbot_default = {
-  botName: "BotFolio",
+  botName: "Forge",
   profile: {
     name: "Moieez ur Rehman",
     alsoKnownAs: [
@@ -306,6 +306,8 @@ var chatbot_default = {
     ],
     botfolio: [
       "botfolio",
+      "forge",
+      "rag",
       "portfolio assistant",
       "this chatbot",
       "portfolio bot"
@@ -1545,16 +1547,16 @@ var design_dynamo_default = {
 // src/data/projects/botfolio.json
 var botfolio_default = {
   id: "botfolio",
-  title: "BotFolio",
-  subtitle: "AI Portfolio Assistant on moiez.dev",
+  title: "Forge",
+  subtitle: "RAG Portfolio Assistant on moiez.dev",
   period: "2026",
   description: [
-    "BotFolio \u2013 AI Assistant for This Portfolio",
+    "Forge \u2013 RAG Assistant for This Portfolio",
     [
-      "An AI chat assistant on every page of moiez.dev that answers visitors' questions about my experience, projects and skills, and links them to the right page.",
-      "Runs on OpenRouter (DeepSeek) through a Vercel serverless function, so the API key never reaches the browser.",
-      "The server builds its own fact sheet from the site's data and owns the system prompt, model list and token limits, so answers can't be steered by a forged context.",
-      "Replies in the visitor's language, including Arabic, with per-visitor rate and size limits so the endpoint can't be used as a general-purpose LLM proxy."
+      "An AI agent on every page of moiez.dev that answers visitors' questions about my experience, projects and skills, shows where each answer came from, and links to the right page.",
+      "Retrieval-augmented: a knowledge base built at deploy time from the site's data, my CV and my public GitHub repos, chunked and embedded, searched with hybrid keyword (BM25) and embedding search fused by rank.",
+      "Agentic: the model can search again with different words, or open a project in full, before it answers \u2014 useful for checking a pasted job description requirement by requirement.",
+      "Runs on OpenRouter (DeepSeek) in a Vercel serverless function; the key, prompt, models and limits stay on the server, with per-visitor rate and size limits. Answers in English and Arabic."
     ]
   ],
   technologies: [
@@ -1569,21 +1571,21 @@ var botfolio_default = {
   screenshot: false,
   group: "ai",
   caseStudy: {
-    summary: "An AI assistant on every page of this portfolio that answers questions about my work from the site's own data, through OpenRouter (DeepSeek).",
+    summary: "A RAG agent on every page of this portfolio that answers questions about my work from my CV, GitHub and the site's own data, and cites its sources.",
     problem: [
       'Recruiters and clients have specific questions ("has he used NestJS in production?", "is he in Riyadh?") that a static portfolio makes them dig for.'
     ],
     role: [
-      "Designed and built it end to end: the chat UI, the serverless endpoint, the prompt and the fact sheet."
+      "Designed and built it end to end: the chat UI, the knowledge pipeline, the retriever, the agent and the serverless endpoint."
     ],
     architecture: [
-      "React chat panel in the site; questions go to a Vercel serverless function (/api/chat).",
-      "The function builds the fact sheet from the same JSON data that renders the site, so the bot and the pages never disagree.",
-      "OpenRouter with DeepSeek as the primary model and a fallback model; the system prompt, model list and token limits live only on the server.",
-      "Per-IP rate limiting and limits on question and history length."
+      "Build step: site data, CV and GitHub repos become ~100 chunks; changed chunks are embedded through OpenRouter (text-embedding-3-small, 512 dims) and stored with the function.",
+      "Retrieval: BM25 keyword search plus cosine similarity, fused with Reciprocal Rank Fusion and weighted by source (site and CV above GitHub). In memory, no vector database.",
+      "Agent: a compact profile and the top excerpts go into the prompt; the model can call search_knowledge and get_project for up to three rounds, then answers and lists the excerpts it used, shown as source chips.",
+      "OpenRouter with DeepSeek as the primary model and a fallback; per-IP rate limiting and limits on question and history length."
     ],
     challenges: [
-      "Keeping answers factual: the bot only knows what the site's data says, and says so when it doesn't know."
+      "Keeping answers factual: the bot only answers from retrieved excerpts, prefers the site and CV when sources disagree, and says so when it doesn't know."
     ],
     results: [
       "Live on every page of moiez.dev, in English and Arabic."
@@ -1684,7 +1686,7 @@ var about = {
 };
 
 // src/lib/contextBuilder.js
-var BOT_NAME = chatbot_default.botName || "BotFolio";
+var BOT_NAME = chatbot_default.botName || "Forge";
 var LOW_PRIORITY = new Set(chatbot_default.lowPriorityProjectIds || []);
 var KEYWORDS = chatbot_default.projectNavKeywords || {};
 var PAGE_NAMES = {

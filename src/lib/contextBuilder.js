@@ -2,7 +2,7 @@ import { about, chatbot, contacts, education, events, experience, projects, skil
 import { getExperienceYears } from '../utils/experience';
 
 /** The assistant's display name (src/data/chatbot.json). */
-export const BOT_NAME = chatbot.botName || 'BotFolio';
+export const BOT_NAME = chatbot.botName || 'Forge';
 
 export { getProjectById } from '../data';
 

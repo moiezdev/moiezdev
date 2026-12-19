@@ -11,5 +11,5 @@ export function getProfileExperienceYears() {
   return getExperienceYears(resolveCareerStart());
 }
 
-export const BOT_NAME = chatbot.botName || 'BotFolio';
+export const BOT_NAME = chatbot.botName || 'Forge';
 export const BOT_HANDLE = BOT_NAME.toLowerCase();
