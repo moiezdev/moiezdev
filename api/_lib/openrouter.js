@@ -26,10 +26,22 @@ const headers = (key) => ({
   'X-Title': 'moiez.dev portfolio assistant',
 });
 
+/** Last upstream failure on this instance (status + short reason), for the health check. */
+export const lastUpstreamError = { at: null, status: null, reason: null };
+
 export class UpstreamError extends Error {
   constructor(status, detail) {
     super(`openrouter ${status}: ${String(detail).slice(0, 300)}`);
     this.status = status;
+    if (status) {
+      let reason = String(detail).slice(0, 120);
+      try {
+        reason = JSON.parse(detail)?.error?.message?.slice(0, 120) || reason;
+      } catch {
+        /* not JSON */
+      }
+      Object.assign(lastUpstreamError, { at: new Date().toISOString(), status, reason });
+    }
   }
 }
 

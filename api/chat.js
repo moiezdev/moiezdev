@@ -11,7 +11,7 @@
  */
 import { runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
-import { apiKey } from './_lib/openrouter.js';
+import { apiKey, lastUpstreamError } from './_lib/openrouter.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
 
 // room for a pasted job description
@@ -24,7 +24,12 @@ const rateLimited = createRateLimiter({ limit: 20, windowMs: 5 * 60 * 1000 });
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
-    return sendJson(res, 200, { ok: true, aiConfigured: Boolean(apiKey()), knowledge: knowledgeInfo() });
+    return sendJson(res, 200, {
+      ok: true,
+      aiConfigured: Boolean(apiKey()),
+      knowledge: knowledgeInfo(),
+      ...(lastUpstreamError.status ? { lastUpstreamError } : {}),
+    });
   }
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'method_not_allowed' });
   if (!apiKey()) return sendJson(res, 503, { error: 'not_configured' });
