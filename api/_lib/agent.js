@@ -202,12 +202,12 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
         const lastRound = round === MAX_TOOL_ROUNDS;
         let result;
         try {
-          result = await chatCompletion(target, { messages, tools: useTools && !lastRound ? TOOLS : undefined, maxTokens: 650 });
+          result = await chatCompletion(target, { messages, tools: useTools && !lastRound ? TOOLS : undefined, maxTokens: 650, temperature: 0.2 });
         } catch (err) {
           // some fallback models reject tools: retry the same round without them
           if (useTools && err instanceof UpstreamError && err.status === 400) {
             useTools = false;
-            result = await chatCompletion(target, { messages, maxTokens: 650 });
+            result = await chatCompletion(target, { messages, maxTokens: 650, temperature: 0.2 });
           } else throw err;
         }
         const { message, finishReason } = result;
