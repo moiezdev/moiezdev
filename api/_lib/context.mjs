@@ -1675,6 +1675,7 @@ var allProjects = projects_default.map((id) => {
   return project;
 });
 var projects = allProjects.filter((project) => project.listed !== false);
+var getProjectById = (id) => allProjects.find((project) => project.id === id);
 
 // src/data/index.js
 var about = {
@@ -1683,6 +1684,7 @@ var about = {
 };
 
 // src/lib/contextBuilder.js
+var BOT_NAME = chatbot_default.botName || "BotFolio";
 var LOW_PRIORITY = new Set(chatbot_default.lowPriorityProjectIds || []);
 var KEYWORDS = chatbot_default.projectNavKeywords || {};
 var PAGE_NAMES = {
@@ -1744,13 +1746,13 @@ function selectRelevantProjects(query = "", { exclude } = {}) {
   }).filter((row) => row.score > 0).sort((a, b) => b.score - a.score);
   return scored.slice(0, 3).map((r) => r.project);
 }
-function buildContext(question = "", { path = "/", previousQuestion = "" } = {}) {
+function buildContext(question = "", { path = "/", previousQuestion = "", compact = false } = {}) {
   const profile = chatbot_default.profile || {};
   const years = getExperienceYears(profile.careerStart ? new Date(profile.careerStart) : void 0);
   const viewingId = path.match(/^\/works\/([^/]+)/)?.[1];
   const viewing = viewingId ? projects.find((p) => p.id === viewingId) : null;
-  let relevant = selectRelevantProjects(question, { exclude: viewing?.id });
-  if (!relevant.length && previousQuestion) {
+  let relevant = compact ? [] : selectRelevantProjects(question, { exclude: viewing?.id });
+  if (!compact && !relevant.length && previousQuestion) {
     relevant = selectRelevantProjects(previousQuestion, { exclude: viewing?.id });
   }
   const event = events_default?.[0];
@@ -1779,12 +1781,14 @@ function buildContext(question = "", { path = "/", previousQuestion = "" } = {})
       location: job.location,
       current: Boolean(job.current),
       summary: job.summary,
-      highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
-      stack: (job.stack || []).slice(0, 8)
+      ...compact ? {} : {
+        highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
+        stack: (job.stack || []).slice(0, 8)
+      }
     })),
-    relevantProjects: relevant.map(projectDetail),
+    ...compact ? {} : { relevantProjects: relevant.map(projectDetail) },
     allProjects: projects.map(projectIndex),
-    skills: Object.fromEntries(skills_default.map((c) => [c.category, c.items])),
+    ...compact ? {} : { skills: Object.fromEntries(skills_default.map((c) => [c.category, c.items])) },
     education: {
       degree: education_default.degree,
       school: education_default.school,
@@ -1813,6 +1817,9 @@ function buildContext(question = "", { path = "/", previousQuestion = "" } = {})
   };
 }
 export {
+  BOT_NAME,
   buildContext,
+  getProjectById,
+  projectDetail,
   selectRelevantProjects
 };

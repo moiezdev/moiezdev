@@ -6,7 +6,7 @@ const HISTORY_TURNS = 8;
  * Chat pipeline: page-aware fact sheet + recent conversation → /api/chat.
  * @param {string} query
  * @param {{ signal?: AbortSignal, history?: { role: string, text: string }[], lang?: string, path?: string }} [options]
- * @returns {Promise<string>}
+ * @returns {Promise<{ reply: string, sources: object[] }>}
  */
 export async function handleChat(query, { signal, history = [], lang = 'en', path = '/' } = {}) {
   const question = String(query || '').trim();

@@ -1,0 +1,16 @@
+{
+  "github": {
+    "user": "moiezdev",
+    "exclude": [
+      "node-class-1",
+      "express-basics",
+      "portfolio-main-Joshua",
+      "brend-ziethen"
+    ],
+    "readmeMaxChars": 1500,
+    "skipReadme": [
+      "moiezdev"
+    ],
+    "_note": "exclude: repos left out entirely (tutorials, other people's sites). skipReadme: repos whose README is out of date."
+  }
+}

@@ -9,6 +9,7 @@
  * optional AZURE_SPEECH_VOICE. Without a key it answers 503 and the browser
  * falls back to the device's own voice (src/utils/speech.js).
  */
+import { clientIp, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
 
 // A multilingual neural voice: one warm, natural male voice that speaks
 // English and Arabic, so BotFolio never switches voices between languages.
@@ -19,18 +20,7 @@ const LOCALES = { en: 'en-US', ar: 'ar-SA' };
 const MAX_TEXT = 1200;
 
 // Best-effort per-instance limits: 40 chunks per IP per 5 minutes.
-const WINDOW_MS = 5 * 60 * 1000;
-const LIMIT = 40;
-const hits = new Map();
-
-function rateLimited(ip) {
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > LIMIT;
-}
+const rateLimited = createRateLimiter({ limit: 40, windowMs: 5 * 60 * 1000 });
 
 // Same text, same audio: canned answers and repeat questions cost no quota.
 const cache = new Map();
@@ -41,27 +31,12 @@ function remember(key, audio) {
   cache.set(key, audio);
 }
 
-function sendJson(res, status, body) {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-}
-
 function sendAudio(res, audio) {
   res.statusCode = 200;
   res.setHeader('Content-Type', 'audio/mpeg');
   res.setHeader('Content-Length', String(audio.length));
   res.setHeader('Cache-Control', 'no-store');
   res.end(audio);
-}
-
-async function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return JSON.parse(req.body);
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
 }
 
 const escapeXml = (s) =>
@@ -84,15 +59,11 @@ export default async function handler(req, res) {
   const region = process.env.AZURE_SPEECH_REGION;
   if (!key || !region) return sendJson(res, 503, { error: 'not_configured' });
 
-  const ip =
-    String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
-    req.socket?.remoteAddress ||
-    'unknown';
-  if (rateLimited(ip)) return sendJson(res, 429, { error: 'rate_limited' });
+  if (rateLimited(clientIp(req))) return sendJson(res, 429, { error: 'rate_limited' });
 
   let body;
   try {
-    body = await readBody(req);
+    body = await readJsonBody(req);
   } catch {
     return sendJson(res, 400, { error: 'bad_json' });
   }

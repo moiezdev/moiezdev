@@ -346,6 +346,7 @@ const ChatBot = () => {
           role: 'bot',
           text: reply.text,
           spans: reply.spans || [],
+          sources: reply.sources || [],
           typed: false,
         },
       ]);
@@ -517,14 +518,19 @@ const ChatBot = () => {
                     }`}
                   >
                     {msg.role === 'bot' ? (
-                      <MessageText
-                        text={msg.text}
-                        spans={msg.spans || []}
-                        onNavigate={goTo}
-                        active={isTyping}
-                        onDone={() => finishTyping(msg.id)}
-                        onProgress={scrollToBottom}
-                      />
+                      <>
+                        <MessageText
+                          text={msg.text}
+                          spans={msg.spans || []}
+                          onNavigate={goTo}
+                          active={isTyping}
+                          onDone={() => finishTyping(msg.id)}
+                          onProgress={scrollToBottom}
+                        />
+                        {!isTyping && msg.sources?.length > 0 && (
+                          <SourceChips sources={msg.sources} label={t(lang, 'chat.sources')} onNavigate={goTo} />
+                        )}
+                      </>
                     ) : (
                       <p className="whitespace-pre-wrap">{msg.text}</p>
                     )}
@@ -636,5 +642,37 @@ const ChatBot = () => {
     </div>
   );
 };
+
+/** Where an answer came from (CV, a project page, a GitHub repo), shown under the reply. */
+function SourceChips({ sources, label, onNavigate }) {
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-label-3">
+      <span>{label}:</span>
+      {sources.map((s) => {
+        const text = `${s.label}${s.title ? ` · ${s.title.replace(/^(Project|Experience|CV|LinkedIn|GitHub repo): /, '')}` : ''}`;
+        const cls = 'rounded-full ring-1 ring-inset ring-separator px-2 py-0.5 hover:text-accent hover:ring-accent/50 transition-colors max-w-full truncate';
+        if (s.url?.startsWith('/')) {
+          return (
+            <button key={s.id || text} type="button" className={`${cls} cursor-pointer`} onClick={() => onNavigate(s.url)} title={s.title}>
+              {text}
+            </button>
+          );
+        }
+        if (s.url?.startsWith('https://')) {
+          return (
+            <a key={s.id || text} href={s.url} target="_blank" rel="noopener noreferrer" className={cls} title={s.title}>
+              {text}
+            </a>
+          );
+        }
+        return (
+          <span key={s.id || text} className={cls}>
+            {text}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 export default ChatBot;

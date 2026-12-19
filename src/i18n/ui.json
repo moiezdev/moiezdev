@@ -244,6 +244,7 @@
       "fail": "I couldn't put an answer together just now — try again in a moment, or reach Moieez directly on the [[nav:/contact|Contact page]].",
       "rateLimited": "You're asking faster than I can keep up — give it a minute, or reach Moieez directly on the [[nav:/contact|Contact page]].",
       "newChat": "New chat",
+      "sources": "From",
       "sugg": {
         "moreAbout": "More about {{name}}",
         "stackOf": "Tech stack of {{name}}",
@@ -789,6 +790,7 @@
       "fail": "لم أتمكن من إعداد إجابة الآن — حاول مجدداً بعد لحظات، أو تواصل مع معيز مباشرة عبر [[nav:/contact|صفحة التواصل]].",
       "rateLimited": "أسئلتك أسرع مما أستطيع مواكبته — انتظر دقيقة، أو تواصل مع معيز مباشرة عبر [[nav:/contact|صفحة التواصل]].",
       "newChat": "محادثة جديدة",
+      "sources": "المصدر",
       "sugg": {
         "moreAbout": "المزيد عن {{name}}",
         "stackOf": "التقنيات المستخدمة في {{name}}",

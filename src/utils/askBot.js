@@ -73,7 +73,7 @@ function localFallback(question = '', lang = 'en') {
 
 /**
  * Public chatbot entry — server-side AI via /api/chat, local fallbacks otherwise.
- * @returns {Promise<{ text: string, spans: object[] }>}
+ * @returns {Promise<{ text: string, spans: object[], sources?: object[] }>}
  */
 export async function askBot(question, { signal, history = [], lang = 'en', path = '/' } = {}) {
   const quick = smallTalk(question, lang);
@@ -82,9 +82,9 @@ export async function askBot(question, { signal, history = [], lang = 'en', path
     return prepareBotReply(quick);
   }
   try {
-    const raw = await handleChat(question, { signal, history, lang, path });
-    const prepared = prepareBotReply(raw);
-    return prepared.text ? prepared : prepareBotReply(t(lang, 'chat.fail') || AI_FAIL_FALLBACK);
+    const { reply, sources } = await handleChat(question, { signal, history, lang, path });
+    const prepared = prepareBotReply(reply);
+    return prepared.text ? { ...prepared, sources } : prepareBotReply(t(lang, 'chat.fail') || AI_FAIL_FALLBACK);
   } catch (err) {
     if (err?.name === 'AbortError') throw err;
     // No key configured, API route missing (e.g. static hosting) or offline:

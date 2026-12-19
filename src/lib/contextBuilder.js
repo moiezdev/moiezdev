@@ -1,6 +1,11 @@
 import { about, chatbot, contacts, education, events, experience, projects, skills } from '../data';
 import { getExperienceYears } from '../utils/experience';
 
+/** The assistant's display name (src/data/chatbot.json). */
+export const BOT_NAME = chatbot.botName || 'BotFolio';
+
+export { getProjectById } from '../data';
+
 const LOW_PRIORITY = new Set(chatbot.lowPriorityProjectIds || []);
 const KEYWORDS = chatbot.projectNavKeywords || {};
 
@@ -36,7 +41,7 @@ const projectIndex = (project) => ({
 });
 
 /** Full detail for projects the visitor is asking about or looking at. */
-const projectDetail = (project) => ({
+export const projectDetail = (project) => ({
   name: project.title,
   path: `/works/${project.id}`,
   what: project.subtitle,
@@ -83,15 +88,16 @@ export function selectRelevantProjects(query = '', { exclude } = {}) {
  * @param {string} question
  * @param {{ path?: string, previousQuestion?: string }} [options]
  */
-export function buildContext(question = '', { path = '/', previousQuestion = '' } = {}) {
+export function buildContext(question = '', { path = '/', previousQuestion = '', compact = false } = {}) {
   const profile = chatbot.profile || {};
   const years = getExperienceYears(profile.careerStart ? new Date(profile.careerStart) : undefined);
 
   const viewingId = path.match(/^\/works\/([^/]+)/)?.[1];
   const viewing = viewingId ? projects.find((p) => p.id === viewingId) : null;
 
-  let relevant = selectRelevantProjects(question, { exclude: viewing?.id });
-  if (!relevant.length && previousQuestion) {
+  // compact: the RAG agent retrieves detail itself, so the always-on profile stays small
+  let relevant = compact ? [] : selectRelevantProjects(question, { exclude: viewing?.id });
+  if (!compact && !relevant.length && previousQuestion) {
     relevant = selectRelevantProjects(previousQuestion, { exclude: viewing?.id });
   }
 
@@ -122,12 +128,16 @@ export function buildContext(question = '', { path = '/', previousQuestion = '' 
       location: job.location,
       current: Boolean(job.current),
       summary: job.summary,
-      highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
-      stack: (job.stack || []).slice(0, 8),
+      ...(compact
+        ? {}
+        : {
+            highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
+            stack: (job.stack || []).slice(0, 8),
+          }),
     })),
-    relevantProjects: relevant.map(projectDetail),
+    ...(compact ? {} : { relevantProjects: relevant.map(projectDetail) }),
     allProjects: projects.map(projectIndex),
-    skills: Object.fromEntries(skills.map((c) => [c.category, c.items])),
+    ...(compact ? {} : { skills: Object.fromEntries(skills.map((c) => [c.category, c.items])) }),
     education: {
       degree: education.degree,
       school: education.school,
