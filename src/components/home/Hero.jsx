@@ -4,7 +4,6 @@ import ExternalIcon from '../ui/ExternalIcon';
 import { useContent } from '../../i18n/content';
 import { getExperienceYears } from '../../utils/experience';
 import site from '../../data/site.json';
-import HeroStage from './HeroStage';
 
 const Stat = ({ value, label }) => (
   <div className="flex flex-col items-center lg:items-start text-center lg:text-start px-2 sm:px-4 lg:ps-0 lg:pe-6 min-w-0">
@@ -15,16 +14,21 @@ const Stat = ({ value, label }) => (
   </div>
 );
 
-/** A small round portrait beside the name: the hero's visual is the 3D stage. */
-const Avatar = ({ alt }) => (
-  <div className="relative shrink-0 size-14 md:size-16 overflow-hidden rounded-full ring-1 ring-separator bg-surface-2">
-    <Img
-      src="/heroSection/hero-img.webp"
-      alt={alt}
-      sizes="64px"
-      priority
-      className="absolute max-w-none w-[170%] start-[-35%] top-[-4%] h-auto"
-    />
+/**
+ * One portrait for every breakpoint, so the browser downloads one image: a large panel beside the copy on desktop
+ * (mirrored in RTL), a smaller one above it on phones. The cut-out stands on the panel's bottom edge.
+ */
+const Portrait = ({ alt }) => (
+  <div className="relative order-first lg:order-none justify-self-center lg:justify-self-end w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[440px]">
+    <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] aspect-square lg:aspect-[4/5] ring-1 ring-separator bg-[linear-gradient(180deg,var(--color-surface)_0%,var(--color-surface-2)_100%)]">
+      <Img
+        src="/heroSection/hero-img.webp"
+        alt={alt}
+        sizes="(min-width: 1024px) 440px, 280px"
+        priority
+        className="absolute max-w-none w-[108%] start-[-4%] bottom-0 h-auto"
+      />
+    </div>
   </div>
 );
 
@@ -44,31 +48,25 @@ const Hero = () => {
         }}
       />
 
-      <div className="relative app-container grid items-center gap-4 lg:gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+      <div className="relative app-container grid items-center gap-8 lg:gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div className="relative z-[1] flex flex-col items-center text-center lg:items-start lg:text-start">
           <span className="inline-flex items-center gap-2 rounded-full glass ring-1 ring-separator px-4 py-1.5 text-[13px] md:text-[14px] text-label-2">
             <span className="status-dot" aria-hidden />
             {t('hero.available')}
           </span>
 
-          <div className="mt-6 lg:mt-8 flex items-center gap-3.5 text-start">
-            <Avatar alt={t('hero.portraitAlt')} />
-            <p className="flex flex-col min-w-0">
-              <span className="text-[18px] md:text-[22px] font-semibold tracking-[-0.02em] text-label leading-tight">
-                {t('hero.name')}
-              </span>
-              <span className="mt-1 text-[13px] md:text-[15px] font-medium text-label-2 text-pretty">{t('hero.eyebrow')}</span>
-            </p>
-          </div>
+          <p className="mt-6 lg:mt-8 flex flex-col min-w-0">
+            <span className="text-[18px] md:text-[22px] font-semibold tracking-[-0.02em] text-label leading-tight">
+              {t('hero.name')}
+            </span>
+            <span className="mt-1 text-[13px] md:text-[15px] font-medium text-label-2 text-pretty">{t('hero.eyebrow')}</span>
+          </p>
 
           <h1 className="headline-hero is-compact mt-5 lg:mt-6 max-w-3xl text-label text-balance">
             {t('hero.title')}
           </h1>
 
           <p className="lead is-hero mt-5 lg:mt-6 max-w-2xl lg:max-w-none text-balance lg:text-pretty">{t('hero.subtitle', { years })}</p>
-          <p className="mt-3 font-mono text-[13px] md:text-[14px] text-label-3" dir="ltr">
-            {t('hero.stack')}
-          </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <Button to="/works" primary size="lg">
@@ -92,9 +90,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="order-first lg:order-none">
-          <HeroStage />
-        </div>
+        <Portrait alt={t('hero.portraitAlt')} />
       </div>
 
       {/* stats: a full-width row under copy and portrait, so the portrait centres on the copy alone */}

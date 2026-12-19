@@ -2,18 +2,16 @@ import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../../motion/reducedMotion';
 
 /**
- * The hero's 3D stage: the nano forge (src/motion/nanoForge.js, see MOTION.md).
- *
- * The prerendered HTML is just the stage's glow; the engine draws the shape's own floor shadow. Once the browser is
- * idle the engine loads and adds one WebGL canvas. It runs only while the stage is
- * on screen and the tab is visible; with reduced motion it plays a gentle version (half speed, no swarm flying in,
- * no scroll scatter).
+ * The forge shape (src/motion/nanoForge.js, see MOTION.md): the face of Forge, the site's AI assistant, in the
+ * home AI section. The prerendered HTML is just a soft glow; the engine draws the shape's own floor shadow. Once the
+ * browser is idle the engine loads and adds one WebGL canvas. It runs only while the stage is on screen and the tab
+ * is visible; with reduced motion it plays a gentle version (half speed, no swarm flying in).
  * Without WebGL2 the stage keeps its static glow.
  */
-// the canvas reaches past the stage on every side (see .hero-stage__canvas > canvas), so nothing is cut off
+// the canvas reaches past the stage on every side (see .forge-stage__canvas > canvas), so nothing is cut off
 const BLEED = 1.5;
 
-export default function HeroStage() {
+export default function ForgeStage({ className = '' }) {
   const stageRef = useRef(null);
   const reduced = usePrefersReducedMotion();
 
@@ -33,12 +31,9 @@ export default function HeroStage() {
       canvas.className = 'nano-forge';
       stage.prepend(canvas);
 
-      const hero = stage.closest('[data-hero]');
       const theme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
-      const scroll = () => {
-        const h = hero?.getBoundingClientRect();
-        return h ? -h.top / Math.max(1, h.height) : 0;
-      };
+      // no scroll scatter: the shape sits in a card, not at the top of the page
+      const scroll = () => 0;
 
       // the cursor, or a finger while it's down, in the canvas's own pixels
       const ptr = { x: 0, y: 0, active: false };
@@ -132,9 +127,9 @@ export default function HeroStage() {
   }, [reduced]);
 
   return (
-    <div className="hero-stage" aria-hidden>
-      <div ref={stageRef} className="hero-stage__canvas">
-        <div className="hero-stage__glow" />
+    <div className={`forge-stage ${className}`} aria-hidden>
+      <div ref={stageRef} className="forge-stage__canvas">
+        <div className="forge-stage__glow" />
       </div>
     </div>
   );

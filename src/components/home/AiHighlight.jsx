@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { MdOutlineChatBubbleOutline, MdOutlineManageSearch, MdOutlineScience } from 'react-icons/md';
+import { MdOutlineManageSearch, MdOutlineScience } from 'react-icons/md';
 import { Chevron } from '../ui/SectionTitle';
+import Button from '../ui/Button';
 import Reveal from '../../motion/Reveal';
 import TechChip from '../ui/TechChip';
 import { chatbot } from '../../data';
@@ -8,6 +9,8 @@ import { useContent } from '../../i18n/content';
 import { openBotfolio } from '../../utils/botfolio';
 import { lazy } from 'react';
 import WhenNear from '../ui/WhenNear';
+
+const ForgeStage = lazy(() => import('./ForgeStage'));
 
 // the console's code loads only as it approaches the viewport
 const ApiConsole = lazy(() => import('./ApiConsole'));
@@ -39,7 +42,7 @@ const Item = ({ icon, title, body, tags, children }) => {
 
 /**
  * Home: where LLMs are already in use — TWLM's smart menu search and this
- * site's BotFolio — plus a slot for a public AI demo project.
+ * site's assistant Forge (with the forge shape as its face) — plus a slot for a public AI demo project.
  */
 const AiHighlight = () => {
   const { t, projects } = useContent();
@@ -57,28 +60,46 @@ const AiHighlight = () => {
             <ApiConsole />
           </WhenNear>
         </Reveal>
-        <Reveal as="ul" delay={80} className="flex flex-col">
-          <Item icon={MdOutlineManageSearch} title={t('ai.twlmTitle')} body={t('ai.twlmBody')} tags={['OpenRouter', 'DeepSeek', 'NestJS']}>
-            <Link to="/works/twlm-pos" className="link-arrow text-[15px]">
-              {t('projects.caseStudy')}
-              <Chevron />
-            </Link>
-          </Item>
-          <Item icon={MdOutlineChatBubbleOutline} title={t('ai.botTitle', { name: BOT_NAME })} body={t('ai.botBody', { name: BOT_NAME })} tags={['RAG', 'Groq', 'Gemini']}>
-            <button type="button" onClick={openBotfolio} className="link-arrow text-[15px] cursor-pointer">
-              {t('ai.botCta', { name: BOT_NAME })}
-              <Chevron />
-            </button>
-          </Item>
-          {demo && (
-            <Item icon={MdOutlineScience} title={demo.title} body={demo.subtitle}>
-              <Link to={`/works/${demo.id}`} className="link-arrow text-[15px]">
-                {t('projects.learnMore')}
+        <div className="min-w-0">
+          {/* Forge, the site's assistant, wears the forge shape as its face */}
+          <Reveal delay={40} className="mb-10 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-7 rounded-[28px] ring-1 ring-separator bg-surface p-6 sm:p-7">
+            <div className="relative size-[150px] shrink-0">
+              <WhenNear minHeight={150}>
+                <ForgeStage />
+              </WhenNear>
+            </div>
+            <div className="min-w-0 text-center sm:text-start">
+              <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-label">{t('ai.botTitle', { name: BOT_NAME })}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-label-2">{t('ai.botBody', { name: BOT_NAME })}</p>
+              <div className="mt-3 flex flex-wrap justify-center sm:justify-start gap-1.5">
+                {['RAG', 'Groq', 'Gemini'].map((tag) => (
+                  <TechChip key={tag} name={tag} />
+                ))}
+              </div>
+              <div className="mt-5">
+                <Button onClick={openBotfolio} primary>
+                  {t('ai.botCta', { name: BOT_NAME })}
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal as="ul" delay={80} className="flex flex-col">
+            <Item icon={MdOutlineManageSearch} title={t('ai.twlmTitle')} body={t('ai.twlmBody')} tags={['OpenRouter', 'DeepSeek', 'NestJS']}>
+              <Link to="/works/twlm-pos" className="link-arrow text-[15px]">
+                {t('projects.caseStudy')}
                 <Chevron />
               </Link>
             </Item>
-          )}
-        </Reveal>
+            {demo && (
+              <Item icon={MdOutlineScience} title={demo.title} body={demo.subtitle}>
+                <Link to={`/works/${demo.id}`} className="link-arrow text-[15px]">
+                  {t('projects.learnMore')}
+                  <Chevron />
+                </Link>
+              </Item>
+            )}
+          </Reveal>
+        </div>
       </div>
     </section>
   );
