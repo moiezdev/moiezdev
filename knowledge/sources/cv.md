@@ -31,7 +31,7 @@ AI and Automation: AI-assisted development (Claude Code, Cursor, GitHub Copilot)
 
 ## Experience
 
-### Senior Software Engineer | Full-Stack Developer — TWLM Solutions, Saudi Arabia (Feb 2025 – Dec 2026)
+### Senior Software Engineer | Full-Stack Developer — TWLM Solutions, Saudi Arabia (Feb 2025 – Oct 2026)
 
 Built a restaurant POS, loyalty and online-ordering platform used by businesses to run their stores.
 - Built the platform end to end: POS, loyalty, promotions and a page builder that lets businesses create their own menus and storefronts.

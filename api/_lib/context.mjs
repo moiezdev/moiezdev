@@ -359,8 +359,8 @@ var experience_default = [
     title: "Senior Software Engineer \xB7 Full Stack",
     company: "TWLM",
     location: "Saudi Arabia",
-    period: "Feb 2025 \u2013 Present",
-    current: true,
+    period: "Feb 2025 \u2013 Oct 2026",
+    current: false,
     companyUrl: "https://twlm.solutions/",
     logo: "/company-logos/twlm.svg",
     summary: "Restaurant POS, loyalty, wallets and AI search for Gulf retail \u2014 designed and built from architecture to production.",
@@ -611,7 +611,7 @@ var twlm_pos_default = {
   id: "twlm-pos",
   title: "TWLM - POS",
   subtitle: "Point of Sale System with Loyalty & Wallet Integrations",
-  period: "2025 \u2013 present",
+  period: "2025 \u2013 2026",
   description: [
     "TWLM - POS \u2013 Comprehensive Point of Sale System",
     [
