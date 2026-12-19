@@ -90,6 +90,17 @@ const formatChunks = (chunks) =>
   chunks.map((c) => `[${c.id}] (${c.title}${c.url ? `, ${c.url}` : ''})\n${c.text}`).join('\n\n') || '(no matches)';
 
 /** Split the model's trailing "SOURCES: a, b" line from the visible reply. */
+/** Share of distinctive words two replies have in common (0..1). Short replies never count as repeats. */
+export function overlap(a = '', b = '') {
+  const words = (t) => new Set(String(t).toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []);
+  const A = words(a);
+  const B = words(b);
+  if (A.size < 8 || B.size < 8) return 0;
+  let same = 0;
+  for (const w of A) if (B.has(w)) same++;
+  return same / Math.min(A.size, B.size);
+}
+
 export function splitSources(text = '') {
   const m = text.match(/\n?\s*SOURCES?:\s*([^\n]*)\s*$/i);
   if (!m) return { reply: text.trim(), ids: null };
@@ -189,6 +200,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
     .filter(Boolean)
     .join('\n\n');
 
+  const lastReply = splitSources([...history].reverse().find((m) => m.role === 'assistant')?.content || '').reply;
   const base = [{ role: 'system', content: system }, ...history, { role: 'user', content: question }];
 
   let lastError;
@@ -197,6 +209,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
     let useTools = true;
     let toolCalls = 0;
     const leads = [];
+    let rewritten = false;
     try {
       for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
         const lastRound = round === MAX_TOOL_ROUNDS;
@@ -223,6 +236,13 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
         }
         const { reply, ids } = splitSources(message.content || '');
         if (!reply) break;
+        // looping guard: if the answer mostly repeats the previous reply, ask for one rewrite
+        if (!rewritten && !lastRound && lastReply && overlap(reply, lastReply) > 0.7) {
+          rewritten = true;
+          messages.push({ role: 'assistant', content: message.content || '' });
+          messages.push({ role: 'user', content: '(Note from the site, not the visitor: that reply mostly repeats your previous one. Rewrite it: answer what was just asked with something new, or say briefly that you covered it above. Keep the SOURCES line.)' });
+          continue;
+        }
         return {
           reply,
           sources: sourcesFor(ids, seen, first.slice(0, 2)),
