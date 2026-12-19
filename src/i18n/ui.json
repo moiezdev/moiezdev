@@ -227,7 +227,7 @@
       ]
     },
     "chat": {
-      "welcome": "Hey, I'm Forge! I know Moieez's work inside out. Hiring, or got a project in mind? I can give you the quick overview, check him against a job description you paste, or show you his best work.",
+      "welcome": "Hi, I'm Forge. Ask me anything about Moieez's work, in English, Arabic, Urdu or Hindi.",
       "thinking": "thinking…",
       "listening": "listening…",
       "speaking": "speaking…",
@@ -773,7 +773,7 @@
       ]
     },
     "chat": {
-      "welcome": "أهلاً! أنا Forge، وأعرف أعمال معيز جيداً. تبحث عن موظف، أم لديك فكرة مشروع؟ يسعدني أن أعطيك لمحة سريعة، أو أطابقه مع وصف وظيفي تلصقه هنا، أو أعرض لك أبرز أعماله.",
+      "welcome": "أهلاً، أنا Forge. اسألني أي شيء عن أعمال معيز، بالعربية أو الإنجليزية.",
       "thinking": "يفكر…",
       "listening": "يستمع…",
       "speaking": "يتحدث…",
