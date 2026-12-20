@@ -1,6 +1,6 @@
 /**
- * Browser side of BotFolio: talks to our own /api/chat function, which holds
- * the OpenRouter key server-side.
+ * Browser side of the assistant: talks to our own /api/chat function, which
+ * holds the AI keys and runs the RAG agent server-side.
  */
 const AI_FAIL_FALLBACK =
   "Sorry, I got a bit stuck on that one. Mind trying again in a moment? Or you can reach Moieez directly on the [[nav:/contact|Contact page]].";
@@ -16,7 +16,7 @@ export class ChatApiError extends Error {
 /**
  * @param {{ question: string, history: {role: string, content: string}[], context: object, lang: string }} payload
  * @param {{ signal?: AbortSignal }} [options]
- * @returns {Promise<string>}
+ * @returns {Promise<{ reply: string, sources: { label: string, title: string, url?: string }[] }>}
  */
 export async function requestReply(payload, { signal } = {}) {
   const res = await fetch('/api/chat', {
@@ -27,7 +27,7 @@ export async function requestReply(payload, { signal } = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.reply) throw new ChatApiError(res.status, data.error || 'bad_response');
-  return data.reply;
+  return { reply: data.reply, sources: Array.isArray(data.sources) ? data.sources : [] };
 }
 
 export { AI_FAIL_FALLBACK };

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-bot-context.mjs && vite build && vite build --ssr src/entry-server.jsx && node scripts/prerender.mjs",
+    "build": "node scripts/build-bot-context.mjs && node scripts/ingest-github.mjs --soft && node scripts/build-knowledge.mjs && vite build && vite build --ssr src/entry-server.jsx && node scripts/prerender.mjs",
+    "knowledge": "node scripts/build-bot-context.mjs && node scripts/build-knowledge.mjs",
+    "knowledge:github": "node scripts/ingest-github.mjs",
+    "knowledge:linkedin": "node scripts/import-linkedin.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "images": "node scripts/images.mjs"

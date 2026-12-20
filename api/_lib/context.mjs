@@ -33,7 +33,10 @@ var skills_default = [
       "Claude Code",
       "Cursor",
       "GitHub Copilot",
-      "LLM features"
+      "LLM features",
+      "RAG",
+      "Groq",
+      "Gemini"
     ]
   },
   {
@@ -203,7 +206,7 @@ var contacts_default = [
 
 // src/data/chatbot.json
 var chatbot_default = {
-  botName: "BotFolio",
+  botName: "Forge",
   profile: {
     name: "Moieez ur Rehman",
     alsoKnownAs: [
@@ -306,6 +309,8 @@ var chatbot_default = {
     ],
     botfolio: [
       "botfolio",
+      "forge",
+      "rag",
       "portfolio assistant",
       "this chatbot",
       "portfolio bot"
@@ -357,8 +362,8 @@ var experience_default = [
     title: "Senior Software Engineer \xB7 Full Stack",
     company: "TWLM",
     location: "Saudi Arabia",
-    period: "Feb 2025 \u2013 Present",
-    current: true,
+    period: "Feb 2025 \u2013 Oct 2026",
+    current: false,
     companyUrl: "https://twlm.solutions/",
     logo: "/company-logos/twlm.svg",
     summary: "Restaurant POS, loyalty, wallets and AI search for Gulf retail \u2014 designed and built from architecture to production.",
@@ -609,7 +614,7 @@ var twlm_pos_default = {
   id: "twlm-pos",
   title: "TWLM - POS",
   subtitle: "Point of Sale System with Loyalty & Wallet Integrations",
-  period: "2025 \u2013 present",
+  period: "2025 \u2013 2026",
   description: [
     "TWLM - POS \u2013 Comprehensive Point of Sale System",
     [
@@ -1545,21 +1550,22 @@ var design_dynamo_default = {
 // src/data/projects/botfolio.json
 var botfolio_default = {
   id: "botfolio",
-  title: "BotFolio",
-  subtitle: "AI Portfolio Assistant on moiez.dev",
+  title: "Forge",
+  subtitle: "RAG Portfolio Assistant on moiez.dev",
   period: "2026",
   description: [
-    "BotFolio \u2013 AI Assistant for This Portfolio",
+    "Forge \u2013 RAG Assistant for This Portfolio",
     [
-      "An AI chat assistant on every page of moiez.dev that answers visitors' questions about my experience, projects and skills, and links them to the right page.",
-      "Runs on OpenRouter (DeepSeek) through a Vercel serverless function, so the API key never reaches the browser.",
-      "The server builds its own fact sheet from the site's data and owns the system prompt, model list and token limits, so answers can't be steered by a forged context.",
-      "Replies in the visitor's language, including Arabic, with per-visitor rate and size limits so the endpoint can't be used as a general-purpose LLM proxy."
+      "An AI agent on every page of moiez.dev that answers visitors' questions about my experience, projects and skills, shows where each answer came from, and links to the right page.",
+      "Retrieval-augmented: a knowledge base built at deploy time from the site's data, my CV and my public GitHub repos, chunked and embedded, searched with hybrid keyword (BM25) and embedding search fused by rank.",
+      "Agentic: the model can search again with different words, or open a project in full, before it answers \u2014 useful for checking a pasted job description requirement by requirement.",
+      "Runs on Groq (gpt-oss-120b, Llama 3.3) with Google Gemini as backup, in a Vercel serverless function. Visitors' emails, phone numbers and profile links are replaced with placeholders before any AI call; keys, prompt and limits stay on the server. Answers in English, Arabic and Hindi."
     ]
   ],
   technologies: [
-    "OpenRouter",
-    "DeepSeek",
+    "RAG",
+    "Groq",
+    "Gemini",
     "React",
     "Node",
     "JavaScript",
@@ -1569,21 +1575,21 @@ var botfolio_default = {
   screenshot: false,
   group: "ai",
   caseStudy: {
-    summary: "An AI assistant on every page of this portfolio that answers questions about my work from the site's own data, through OpenRouter (DeepSeek).",
+    summary: "A RAG agent on every page of this portfolio that answers questions about my work from my CV, GitHub and the site's own data, and cites its sources.",
     problem: [
       'Recruiters and clients have specific questions ("has he used NestJS in production?", "is he in Riyadh?") that a static portfolio makes them dig for.'
     ],
     role: [
-      "Designed and built it end to end: the chat UI, the serverless endpoint, the prompt and the fact sheet."
+      "Designed and built it end to end: the chat UI, the knowledge pipeline, the retriever, the agent and the serverless endpoint."
     ],
     architecture: [
-      "React chat panel in the site; questions go to a Vercel serverless function (/api/chat).",
-      "The function builds the fact sheet from the same JSON data that renders the site, so the bot and the pages never disagree.",
-      "OpenRouter with DeepSeek as the primary model and a fallback model; the system prompt, model list and token limits live only on the server.",
-      "Per-IP rate limiting and limits on question and history length."
+      "Build step: site data, CV and GitHub repos become ~100 chunks; changed chunks are embedded with Gemini (gemini-embedding-001, 768 dims) and stored with the function.",
+      "Retrieval: BM25 keyword search plus cosine similarity, fused with Reciprocal Rank Fusion and weighted by source (site and CV above GitHub). In memory, no vector database.",
+      "Agent: a compact profile and the top excerpts go into the prompt; the model can call search_knowledge and get_project for up to three rounds, then answers and lists the excerpts it used, shown as source chips.",
+      "Models are config: Groq first (no request data kept by default), Gemini as fallback, and a paid model can be put first later. Visitors' contact details are redacted before any model call and restored only for lead alerts. Per-IP rate limiting and limits on question and history length."
     ],
     challenges: [
-      "Keeping answers factual: the bot only knows what the site's data says, and says so when it doesn't know."
+      "Keeping answers factual: the bot only answers from retrieved excerpts, prefers the site and CV when sources disagree, and says so when it doesn't know."
     ],
     results: [
       "Live on every page of moiez.dev, in English and Arabic."
@@ -1675,6 +1681,7 @@ var allProjects = projects_default.map((id) => {
   return project;
 });
 var projects = allProjects.filter((project) => project.listed !== false);
+var getProjectById = (id) => allProjects.find((project) => project.id === id);
 
 // src/data/index.js
 var about = {
@@ -1683,6 +1690,7 @@ var about = {
 };
 
 // src/lib/contextBuilder.js
+var BOT_NAME = chatbot_default.botName || "Forge";
 var LOW_PRIORITY = new Set(chatbot_default.lowPriorityProjectIds || []);
 var KEYWORDS = chatbot_default.projectNavKeywords || {};
 var PAGE_NAMES = {
@@ -1744,13 +1752,13 @@ function selectRelevantProjects(query = "", { exclude } = {}) {
   }).filter((row) => row.score > 0).sort((a, b) => b.score - a.score);
   return scored.slice(0, 3).map((r) => r.project);
 }
-function buildContext(question = "", { path = "/", previousQuestion = "" } = {}) {
+function buildContext(question = "", { path = "/", previousQuestion = "", compact = false } = {}) {
   const profile = chatbot_default.profile || {};
   const years = getExperienceYears(profile.careerStart ? new Date(profile.careerStart) : void 0);
   const viewingId = path.match(/^\/works\/([^/]+)/)?.[1];
   const viewing = viewingId ? projects.find((p) => p.id === viewingId) : null;
-  let relevant = selectRelevantProjects(question, { exclude: viewing?.id });
-  if (!relevant.length && previousQuestion) {
+  let relevant = compact ? [] : selectRelevantProjects(question, { exclude: viewing?.id });
+  if (!compact && !relevant.length && previousQuestion) {
     relevant = selectRelevantProjects(previousQuestion, { exclude: viewing?.id });
   }
   const event = events_default?.[0];
@@ -1775,16 +1783,19 @@ function buildContext(question = "", { path = "/", previousQuestion = "" } = {})
     experience: experience_default.map((job) => ({
       title: job.title,
       company: job.company,
-      period: job.period,
+      // TODO(moiez): ACCIONA start date differs between site (Jan 2024) and CV/LinkedIn (Oct 2022); don't state it until confirmed
+      period: job.id === "accoina" ? "until Feb 2025 (start date not stated)" : job.period,
       location: job.location,
       current: Boolean(job.current),
       summary: job.summary,
-      highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
-      stack: (job.stack || []).slice(0, 8)
+      ...compact ? {} : {
+        highlights: (job.highlights || []).slice(0, 4).map((h) => h.slice(0, 180)),
+        stack: (job.stack || []).slice(0, 8)
+      }
     })),
-    relevantProjects: relevant.map(projectDetail),
+    ...compact ? {} : { relevantProjects: relevant.map(projectDetail) },
     allProjects: projects.map(projectIndex),
-    skills: Object.fromEntries(skills_default.map((c) => [c.category, c.items])),
+    ...compact ? {} : { skills: Object.fromEntries(skills_default.map((c) => [c.category, c.items])) },
     education: {
       degree: education_default.degree,
       school: education_default.school,
@@ -1813,6 +1824,9 @@ function buildContext(question = "", { path = "/", previousQuestion = "" } = {})
   };
 }
 export {
+  BOT_NAME,
   buildContext,
+  getProjectById,
+  projectDetail,
   selectRelevantProjects
 };

@@ -12,7 +12,7 @@ import WhenNear from '../ui/WhenNear';
 // the console's code loads only as it approaches the viewport
 const ApiConsole = lazy(() => import('./ApiConsole'));
 
-const BOT_NAME = chatbot.botName || 'BotFolio';
+const BOT_NAME = chatbot.botName || 'Forge';
 
 const Item = ({ icon, title, body, tags, children }) => {
   const Icon = icon;
@@ -64,7 +64,7 @@ const AiHighlight = () => {
               <Chevron />
             </Link>
           </Item>
-          <Item icon={MdOutlineChatBubbleOutline} title={t('ai.botTitle', { name: BOT_NAME })} body={t('ai.botBody', { name: BOT_NAME })} tags={['OpenRouter', 'DeepSeek']}>
+          <Item icon={MdOutlineChatBubbleOutline} title={t('ai.botTitle', { name: BOT_NAME })} body={t('ai.botBody', { name: BOT_NAME })} tags={['RAG', 'Groq', 'Gemini']}>
             <button type="button" onClick={openBotfolio} className="link-arrow text-[15px] cursor-pointer">
               {t('ai.botCta', { name: BOT_NAME })}
               <Chevron />

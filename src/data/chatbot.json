@@ -1,5 +1,5 @@
 {
-  "botName": "BotFolio",
+  "botName": "Forge",
   "profile": {
     "name": "Moieez ur Rehman",
     "alsoKnownAs": [
@@ -102,6 +102,8 @@
     ],
     "botfolio": [
       "botfolio",
+      "forge",
+      "rag",
       "portfolio assistant",
       "this chatbot",
       "portfolio bot"
