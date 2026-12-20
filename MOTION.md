@@ -1,6 +1,6 @@
 # Motion
 
-Motion on moiez.dev has two jobs. **Most of it explains**: it shows how a system works, confirms that an action happened, or keeps you oriented when the page changes. **One piece sets the tone**: the nano forge in the home hero. It's a few thousand machined metal cubes, rendered in real 3D, strung together by hairlines, that keep flying apart and re-assembling into a new shape. Once they're in place they fuse into the real, smooth solid of that shape. It answers the cursor and scroll. It's the site's signature, so it gets a strict budget, and nothing else on the site gets to be decoration.
+Motion on moiez.dev has two jobs. **Most of it explains**: it shows how a system works, confirms that an action happened, or keeps you oriented when the page changes. **One piece sets the tone**: the nano forge, the face of Forge (the site's AI assistant) in the home AI section. Until 2026-12-19 it filled half of the hero; Moiz moved it because it pulled focus from his portrait and the copy. It's a few thousand machined metal cubes, rendered in real 3D, strung together by hairlines, that keep flying apart and re-assembling into a new shape. Once they're in place they fuse into the real, smooth solid of that shape. It answers the cursor. It's the site's signature, so it gets a strict budget, and nothing else on the site gets to be decoration.
 
 ## The rules
 
@@ -9,7 +9,7 @@ Motion on moiez.dev has two jobs. **Most of it explains**: it shows how a system
 - Every page renders complete on first paint, in prerendered HTML, with no JavaScript. Motion only ever enhances what is already there.
 - An element is hidden for a reveal only when it is fully below the fold *and* the browser can observe it.
 - Text never moves for effect. There's no parallax, typewriter or word-by-word stagger on copy. Text is placed once and stays put.
-- Ambient motion gets its own space and never sits behind text. The nano forge lives in a stage beside the hero copy (above it on phones), so nothing has to be dimmed for the copy to stay readable. The rest of the page has no background animation.
+- Ambient motion gets its own space and never sits behind text. The nano forge lives in its own stage in the Forge card, beside the card's text, so nothing has to be dimmed for text to stay readable. The hero has no animation: it leads with the portrait and the copy. The rest of the page has no background animation.
 
 ### 2. Two kinds of motion
 
@@ -23,9 +23,9 @@ Motion on moiez.dev has two jobs. **Most of it explains**: it shows how a system
 
 A new ambient piece replaces the forge. It isn't added next to it.
 
-### 3. The signature is live: it answers scroll and the cursor
+### 3. The signature is live: it answers the cursor
 
-- **Scroll**: the shape turns as you scroll, breaks back into cubes, and blows apart into shrinking debris as the hero leaves. Scrolling back reassembles it.
+- **Scroll**: the forge ignores scroll in the Forge card (it isn't at the top of the page any more).
 - **Cursor**: hover only. The pointer never turns or tilts the shape. Hovering the stage peels about 15% of the standing solid back into loose cubes, in big patches, and loose cubes near the pointer part and glow. On touch screens a finger does the same while it's down. Device tilt isn't used, because iOS would need a permission prompt for it.
 - Every response is **scrubbed or eased**: it's a function of where the scroll or pointer is now, so going back undoes it. Nothing is triggered once and left half-finished.
 - Responses are gentle. Nothing jumps, flashes, or follows the pointer across the page.
@@ -51,7 +51,7 @@ A new ambient piece replaces the forge. It isn't added next to it.
 With `prefers-reduced-motion: reduce`:
 
 - every token duration becomes `0ms` and the reveal distance `0px`;
-- JS-driven pieces render their final state, with two deliberate exceptions (Moiz's call, 2026-11-19: a frozen hero read as broken). The forge plays a gentle version: it opens on the finished blob instead of a swarm flying in, runs at half speed, and ignores scroll (no scatter, no scroll spin). Botfolio's avatar ripples at half speed;
+- JS-driven pieces render their final state, with two deliberate exceptions (Moiz's call, 2026-11-19: a frozen forge read as broken). The forge plays a gentle version: it opens on the finished blob instead of a swarm flying in, runs at half speed, and ignores scroll (no scatter, no scroll spin). Botfolio's avatar ripples at half speed;
 - scroll- and cursor-linked effects are off;
 - view transitions are skipped;
 - the custom cursor is off.
@@ -94,16 +94,16 @@ In Tailwind classes, use them as `duration-(--dur-base) ease-(--ease-spring)`. I
 
 ## The nano forge
 
-`components/home/HeroStage.jsx` is the stage in the hero: beside the copy on desktop (mirrored in RTL), above it on phones. The prerendered HTML is only its glow. Once the browser is idle it loads the engine and adds one WebGL canvas, which fades in. The canvas is 1.5x the stage on every side and fades out softly towards its own edge (a radial mask), so loose cubes, the scroll scatter and the shadow never hit a hard cut. It takes no pointer events, and the copy sits above it.
+`components/home/ForgeStage.jsx` is the face of Forge, the site's AI assistant, in the home AI section's Forge card (`home/AiHighlight.jsx`). It used to fill half of the hero; it moved here on 2026-12-19 so the hero leads with the portrait and the copy. It loads only as the AI section comes near, then once the browser is idle it loads the engine and adds one WebGL canvas, which fades in. The prerendered HTML is only its glow. The canvas is 1.5x the stage on every side and fades out softly towards its own edge (a radial mask), so loose cubes and the shadow never hit a hard cut. It takes no pointer events.
 
 - **Shapes**, in order: a liquid-metal blob (the forge opens on it), a cube, a torus knot, a Möbius loop, and a planet with a belt of orbiting debris. Every cube has a place in every shape. Forming the planet, the ring's pieces don't fly straight out to the ring: they gather into the globe with the rest, then break away from its surface one after another and drift out into orbit, so the debris visibly comes off the body. Only the planet's globe fuses: its ring stays a belt of loose cubes of mixed sizes that orbit it, inner ones faster, and turn slowly. While the planet stands the shape itself stops turning, so only the ring moves. The solid cube has softly rounded edges and corners. The blob is the one living solid: the same metal as the rest, glossier, staying close to a sphere at one fixed size while it gently ripples, sways and pushes out small bulges, all displaced in the vertex shader. It forms the same way as every other shape: its cubes close into a ball and the skin spreads over them in broad patches, the cubes melting in as it passes, while the ball stays calm and perfectly round. Only once the skin has nearly closed does it come alive and start to ripple, sway and bulge, and it calms back into a still ball before it breaks up.
 - **A cycle (10.5s)**: the standing solid breaks up into its cubes (1.05s). The cubes fly to the next shape (3s), landing in the order the slime will reach them: each one travels almost straight, without tumbling, and stays square to the grid, so the shape simply comes apart and goes back together. The shape turns solid progressively while it is still being built: a little before halfway through the flight the skin starts to take hold, just behind the cubes that have landed, while the rest are still flying in. It finishes 0.45s after the last cubes land, and the solid holds (6s).
 - **Fusing**: the skin is a slime that grabs the shape at two random spots (new ones each time a shape forms) and spreads out from them like a symbiote taking over a body: irregular, with tendrils running ahead along veins before the main mass catches up. Just ahead of its edge the cubes close up: each swells a little to shut the gaps to its neighbours and settles onto the spot on the skin it will melt into (so a fat cloud of cubes draws in to a thin tube, and the cube's corner cubes pull in to its rounded corners). As the edge passes over them they sink into the skin and are gone, with a faint warm rim on the edge and on the cubes as they go. The shape never shrinks, swaps or pops: at every moment it's partly skin and partly cubes, and the slime's pace is even from where it grabbed to the far side, keeping step with the cubes landing. Breaking up runs the same steps backwards, so the slime lets go back towards the spots it grabbed and the cubes rise back out of it.
 - **Strings**: while cubes are loose, each is linked by hairlines to a few neighbours in the same part of the shape. Separate parts are never strung together: the planet's globe and ring each keep their own strings. A string goes as soon as either of its cubes starts to melt into the skin. Lines that stretch too far fade out, and they're gone once the solid stands.
 - **Shadow**: the shape casts a soft shadow on an unseen floor below it, flattened from its real silhouette. There's no caption or pedestal. In dark mode the shadow is faint by nature.
-- **Scroll**: the shape turns with scroll position, and blows apart into shrinking debris as the hero leaves. It's scrubbed, so scrolling back rebuilds it.
+- **Scroll**: none. The engine still supports a scroll scatter, but the Forge card passes a constant 0.
 - **Cursor**: hover only. The pointer never turns or tilts the shape. Hovering the stage draws the skin back off about 15% of the solid, in big patches, the same way it breaks up: the cubes under each patch rise back out of the skin at their own spots, closed up and flush, with the same soft warm rim on the skin's edge, and stand just proud of it, stirring a little. Through the gaps a little below the skin the inside is packed with small cubes, a matrix rather than a hollow shell. When the pointer leaves they melt back in. The patches come from an integer-hash noise shared by the shaders and JS, so cubes, skin and packed inside always agree. Loose cubes near the pointer still part around it; risen hover cubes only lean away a little. A finger does the same while it's down.
-- **Off**: only on home, stopped when the stage is off screen or the tab is hidden, and the gentle half-speed version under reduced motion.
+- **Off**: only in the home AI section, stopped when the stage is off screen or the tab is hidden, and the gentle half-speed version under reduced motion.
 
 ## Each functional piece, and what it proves
 

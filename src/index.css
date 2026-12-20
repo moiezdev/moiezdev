@@ -1251,27 +1251,20 @@ html[dir='rtl'] .scroll-progress {
   .stack-dot { display: none; }
 }
 
-/* the hero's 3D stage (components/home/HeroStage.jsx, motion/nanoForge.js).
-   Prerendered as a soft glow and a pedestal; the WebGL canvas fades in on top. */
-.hero-stage {
-  position: relative;
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
+/* the forge shape in the home AI section's Forge card (components/home/ForgeStage.jsx, motion/nanoForge.js).
+   Prerendered as a soft glow; the WebGL canvas fades in on top. */
+/* fills its sized, positioned parent (the Forge card's 150px slot) */
+.forge-stage {
+  position: absolute;
+  inset: 0;
 }
-.hero-stage__canvas {
-  position: relative;
-  height: clamp(220px, 60vw, 320px);
+.forge-stage__canvas {
+  position: absolute;
+  inset: 0;
 }
-@media (min-width: 1024px) {
-  .hero-stage__canvas {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-}
-/* the canvas is 1.5x the stage (BLEED in HeroStage.jsx) and fades out well before its own edge,
-   so loose cubes, the scroll scatter and the shadow never hit a hard cut */
-.hero-stage__canvas > canvas {
+/* the canvas is 1.5x the stage (BLEED in ForgeStage.jsx) and fades out well before its own edge,
+   so loose cubes and the shadow never hit a hard cut */
+.forge-stage__canvas > canvas {
   position: absolute;
   inset: -25%;
   z-index: 0;
@@ -1280,14 +1273,14 @@ html[dir='rtl'] .scroll-progress {
   pointer-events: none;
   -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 74%, transparent 100%);
-  animation: hero-stage-in var(--dur-slow) var(--ease-out) both;
+  animation: forge-stage-in var(--dur-slow) var(--ease-out) both;
 }
-@keyframes hero-stage-in {
+@keyframes forge-stage-in {
   from {
     opacity: 0;
   }
 }
-.hero-stage__glow {
+.forge-stage__glow {
   position: absolute;
   inset: 12%;
   border-radius: 50%;
@@ -1296,7 +1289,8 @@ html[dir='rtl'] .scroll-progress {
   opacity: 0.9;
 }
 @media print {
-  .hero-stage {
+  .forge-stage {
     display: none;
   }
 }
+

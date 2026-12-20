@@ -29,9 +29,9 @@
       "statLatencyValue": "~64%",
       "statLatency": "Lower API latency",
       "name": "Moieez ur Rehman",
-      "eyebrow": "AI Engineer | Senior Full-Stack Engineer (TypeScript, Node.js/NestJS, React/Next.js)",
-      "title": "I build software and AI‑powered solutions.",
-      "subtitle": "{{years}} years shipping TypeScript products across retail, travel and SaaS — LLM features with OpenRouter (DeepSeek), POS & payments, booking engines, e‑commerce and dashboards.",
+      "eyebrow": "AI Engineer · Senior Full-Stack Engineer",
+      "title": "AI engineer who ships the whole product.",
+      "subtitle": "{{years}} years building TypeScript products for retail, travel and SaaS, from LLM features to payments and booking engines.",
       "viewWork": "View my work",
       "bookCall": "Book a 15-min call",
       "viewResume": "View résumé",
@@ -39,8 +39,7 @@
       "statTickets": "Fewer support tickets",
       "statYearsLabel": "Years shipping software",
       "resumeShort": "Résumé",
-      "portraitAlt": "Moieez ur Rehman",
-      "stack": "TypeScript · Node.js/NestJS · React/Next.js"
+      "portraitAlt": "Moieez ur Rehman"
     },
     "about": {
       "section": "about me",
@@ -578,9 +577,9 @@
       "statLatencyValue": "~64٪",
       "statLatency": "زمن استجابة أقل للواجهات",
       "name": "معيز الرحمن",
-      "eyebrow": "مهندس ذكاء اصطناعي | مهندس برمجيات متكامل أول ⁦(TypeScript, Node.js/NestJS, React/Next.js)⁩",
-      "title": "أبني البرمجيات والحلول المدعومة بالذكاء الاصطناعي.",
-      "subtitle": "{{years}} سنوات في بناء منتجات TypeScript في التجزئة والسفر والبرمجيات كخدمة — ميزات النماذج اللغوية عبر OpenRouter (DeepSeek)، ونقاط البيع والمدفوعات، ومحركات الحجز، والتجارة الإلكترونية، ولوحات التحكم.",
+      "eyebrow": "مهندس ذكاء اصطناعي · مهندس برمجيات متكامل أول",
+      "title": "مهندس ذكاء اصطناعي يبني المنتج كاملاً.",
+      "subtitle": "{{years}} سنوات في بناء منتجات ⁦TypeScript⁩ للتجزئة والسفر والبرمجيات كخدمة، من ميزات الذكاء الاصطناعي إلى المدفوعات ومحركات الحجز.",
       "viewWork": "شاهد أعمالي",
       "bookCall": "احجز مكالمة لمدة 15 دقيقة",
       "viewResume": "عرض السيرة الذاتية",
@@ -588,8 +587,7 @@
       "statTickets": "طلبات دعم أقل",
       "statYearsLabel": "سنوات في بناء البرمجيات",
       "resumeShort": "السيرة الذاتية",
-      "portraitAlt": "معيز الرحمن",
-      "stack": "TypeScript · Node.js/NestJS · React/Next.js"
+      "portraitAlt": "معيز الرحمن"
     },
     "about": {
       "section": "نبذتي",
