@@ -40,7 +40,9 @@ const CHAT_STORE_KEY = (lang) => `botfolio-chat-${lang}`;
 const loadChat = (lang) => {
   try {
     const saved = JSON.parse(sessionStorage.getItem(CHAT_STORE_KEY(lang)) || 'null');
-    if (Array.isArray(saved) && saved.length) return saved.map((m) => ({ ...m, typed: true }));
+    // the welcome is always rebuilt from the current text, so a chat saved by an older build doesn't keep its old greeting
+    if (Array.isArray(saved) && saved.length)
+      return saved.map((m) => (m.id === 'welcome' ? welcomeMessage(lang) : { ...m, typed: true }));
   } catch {
     /* ignore */
   }
