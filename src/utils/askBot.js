@@ -93,9 +93,9 @@ export async function askBot(question, { signal, history = [], lang = 'en', path
       return localFallback(question, lang);
     }
     if (err.status === 429) return prepareBotReply(t(lang, 'chat.rateLimited'));
-    // AI provider down or slow (502 etc.): still answer from the built-in replies
-    // rather than a dead end
+    // AI provider busy or down (502 etc.): say so honestly. A canned keyword
+    // answer here reads as a non-answer to whatever was asked.
     console.warn('askBot failed:', err);
-    return localFallback(question, lang);
+    return prepareBotReply(t(lang, 'chat.fail') || AI_FAIL_FALLBACK);
   }
 }

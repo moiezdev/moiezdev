@@ -209,6 +209,7 @@ const projects = (await import('../src/data/projects/index.json', { with: { type
 const docs = [
   ...site,
   ...markdownDocs('cv', new URL('knowledge/sources/cv.md', ROOT), { label: 'CV', url: '/cv' }),
+  ...markdownDocs('site', new URL('knowledge/sources/site.md', ROOT), { label: 'Portfolio', url: '/' }),
   ...markdownDocs('linkedin', new URL('knowledge/sources/linkedin.md', ROOT), { label: 'LinkedIn', url: 'https://www.linkedin.com/in/moiezdev/' }),
   ...githubDocs(new URL('knowledge/sources/github.json', ROOT), projects.filter((p) => p.repoPublic === true)),
 ];
