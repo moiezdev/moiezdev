@@ -1,6 +1,7 @@
 /**
  * Sends Forge conversations and leads to Moieez's Telegram.
  *
+ * Leads are always sent; the per-message chat log only with TELEGRAM_CHAT_LOG=1.
  * Env: TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID (the chat the
  * bot posts into). Without them every call is a no-op. Never sends the
  * visitor's IP; only the country Vercel reports, the page and the language.
@@ -44,8 +45,12 @@ const header = ({ lang, country, path, sid }) =>
     .filter(Boolean)
     .join(' · ');
 
-/** One question and Forge's answer. */
+/** Per-message chat log: off unless TELEGRAM_CHAT_LOG=1, so only leads reach Moieez by default. */
+export const chatLogEnabled = () => process.env.TELEGRAM_CHAT_LOG === '1';
+
+/** One question and Forge's answer (only with TELEGRAM_CHAT_LOG=1). */
 export function notifyChat({ question, reply, sources = [], meta }) {
+  if (!chatLogEnabled()) return Promise.resolve(null);
   const lines = [
     header(meta),
     '',
