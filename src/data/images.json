@@ -69,6 +69,18 @@
     "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgC7IExgtxff5UrmwFq1n+6iIAAA+W1L5oOgmlVb5FZdkh1Hdyd4O9tNJg+mKdp0XaU5OV6vGjsHEcUra89kR+gXRFaosvvip5I6payVHFwGfkpdqnoy8P6Sf4Kp9OQF/epS+6z8wIAU2UyRA/T3zTYEB0uUeKRPSrNVh/Ez47N6LNj5LkU75H+uGfEH9B2nMoUNKugAAA==",
     "hash": "01b8fab8e180"
   },
+  "/events/tutashop-2026/group.webp": {
+    "w": 1152,
+    "h": 1536,
+    "base": "/img/events/tutashop-2026/group",
+    "widths": [
+      480,
+      960,
+      1152
+    ],
+    "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdIExgwxb7Ilt9SYHXWkAqliTgAP5rCulGmeOSB59+XUVevrrYbpDR1jzGn9QYxZJ+2P/TN2G3m0Fvd2EAMl20ClJl0WAZX4TeV7nyhpVsScCvylodcG8jH1YlMTV6XuvEeNQn/XnX/eHBWNMh+SiNcvPxt3LrfrgvX7HzdmrJOfw71o2viJoBUfZI5kaL/yw8pftW17/ZCXF89Fa7SamHiAAA",
+    "hash": "00640ef9305b"
+  },
   "/heroSection/hero-img.webp": {
     "w": 1246,
     "h": 1400,

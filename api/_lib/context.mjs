@@ -539,6 +539,27 @@ var education_default = {
 // src/data/events.json
 var events_default = [
   {
+    id: "made-in-russia-tutashop-2026",
+    name: "Made in Russia \xD7 Tutashop",
+    place: {
+      en: "Centro Olaya, Riyadh \xB7 Dec 2026",
+      ar: "\u0633\u0646\u062A\u0631\u0648 \u0627\u0644\u0639\u0644\u064A\u0627\u060C \u0627\u0644\u0631\u064A\u0627\u0636 \xB7 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666"
+    },
+    summary: {
+      en: "Invited to a food-tasting showcase with Tutashop Natural Foods. Talked with the team about how AI and retail tech can take over a small food brand's repetitive work: stock, orders and customer follow-ups.",
+      ar: "\u0628\u062F\u0639\u0648\u0629 \u0644\u062D\u0636\u0648\u0631 \u0645\u0639\u0631\u0636 \u062A\u0630\u0648\u0642 \u0645\u0639 \u062A\u0648\u062A\u0627\u0634\u0648\u0628 \u0644\u0644\u0623\u063A\u0630\u064A\u0629 \u0627\u0644\u0637\u0628\u064A\u0639\u064A\u0629\u060C \u0648\u062A\u062D\u062F\u062B\u062A \u0645\u0639 \u0627\u0644\u0641\u0631\u064A\u0642 \u0639\u0646 \u0643\u064A\u0641 \u064A\u0645\u0643\u0646 \u0644\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u0648\u062A\u0642\u0646\u064A\u0627\u062A \u0627\u0644\u062A\u062C\u0632\u0626\u0629 \u0623\u0646 \u062A\u062A\u0648\u0644\u0649 \u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u0645\u062A\u0643\u0631\u0631\u0629 \u0644\u0639\u0644\u0627\u0645\u0629 \u063A\u0630\u0627\u0626\u064A\u0629 \u0635\u063A\u064A\u0631\u0629: \u0627\u0644\u0645\u062E\u0632\u0648\u0646 \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0648\u0645\u062A\u0627\u0628\u0639\u0629 \u0627\u0644\u0639\u0645\u0644\u0627\u0621."
+    },
+    photos: [
+      {
+        src: "/events/tutashop-2026/group.webp",
+        caption: {
+          en: "At the Made in Russia showcase, Riyadh",
+          ar: "\u0641\u064A \u0645\u0639\u0631\u0636 \xAB\u0635\u064F\u0646\u0639 \u0641\u064A \u0631\u0648\u0633\u064A\u0627\xBB\u060C \u0627\u0644\u0631\u064A\u0627\u0636"
+        }
+      }
+    ]
+  },
+  {
     id: "leap-2026",
     name: "LEAP 2026",
     place: {
@@ -1761,7 +1782,6 @@ function buildContext(question = "", { path = "/", previousQuestion = "", compac
   if (!compact && !relevant.length && previousQuestion) {
     relevant = selectRelevantProjects(previousQuestion, { exclude: viewing?.id });
   }
-  const event = events_default?.[0];
   return {
     visitor: {
       currentPage: PAGE_NAMES[path] || (viewing ? `Project page: ${viewing.title}` : path),
@@ -1802,15 +1822,13 @@ function buildContext(question = "", { path = "/", previousQuestion = "", compac
       period: education_default.period,
       languages: education_default.languages
     },
-    ...event ? {
-      events: [
-        {
-          name: event.name,
-          place: event.place?.en,
-          note: event.summary?.en,
-          seen: event.photos.map((p) => p.caption?.en)
-        }
-      ]
+    ...events_default?.length ? {
+      events: events_default.map((event) => ({
+        name: event.name,
+        place: event.place?.en,
+        note: event.summary?.en,
+        seen: event.photos.map((p) => p.caption?.en)
+      }))
     } : {},
     contact: {
       email: contacts_default.find((c) => c.platform === "Email")?.handle,
