@@ -17,9 +17,13 @@ import lms from './projects/lms.json';
 import designDynamo from './projects/design-dynamo.json';
 import botfolio from './projects/botfolio.json';
 import companySupportChatbot from './projects/company-support-chatbot.json';
+import droplyte from './projects/droplyte.json';
+import niyyah from './projects/niyyah.json';
 
 const projectsById = {
   'twlm-pos': twlmPos,
+  droplyte,
+  niyyah,
   'company-support-chatbot': companySupportChatbot,
   botfolio,
   'design-dynamo': designDynamo,

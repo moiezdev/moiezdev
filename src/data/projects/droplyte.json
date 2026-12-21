@@ -1,0 +1,74 @@
+{
+  "id": "droplyte",
+  "title": "Droplyte",
+  "subtitle": "Multi-Vendor E-commerce Marketplace",
+  "period": "2026",
+  "description": [
+    "Droplyte – Multi-Vendor E-commerce Marketplace",
+    [
+      "A Noon/Amazon-style marketplace where many stores sell in one place, with a storefront for shoppers, a Seller Center for stores and an admin console for the Droplyte team. I work on it as the Forward Deployed Engineer.",
+      "Work directly with clients to understand their problems, then design and ship the solution, including the POS.",
+      "Built as microservices with an HMVC structure: NestJS/Node services, with React and Next.js front ends chosen per interface.",
+      "Integrated ZATCA e-invoicing, ERP sync, payment gateways and Tabby and Tamara buy-now-pay-later.",
+      "Added AI to product cataloguing: AI-assisted listings, data scrapers and links to several catalogue databases, plus Microsoft Translator for listings in English and Arabic.",
+      "Built a mockup and design editor that turns a product mockup into a placement template, so different artwork can be applied to it, and a customizable SVG-based wallet system.",
+      "Built a customizable multi-role system: admins create roles and hand them over without help from engineers.",
+      "Worked on search and SEO ranking, geofencing with Google Maps, reports and analytics, and chatbots that report the application's status.",
+      "Handle deployments and infrastructure across Cloudflare and AWS."
+    ]
+  ],
+  "technologies": [
+    "NestJS",
+    "Node",
+    "React",
+    "NextJs",
+    "TypeScript",
+    "Microservices",
+    "ZATCA e-invoicing",
+    "Tabby",
+    "Tamara",
+    "Google Maps",
+    "LLM features",
+    "Cloudflare",
+    "AWS",
+    "RBAC"
+  ],
+  "imageUrl": "/projects-media/droplyte/cover.webp",
+  "projectUrl": "",
+  "repoPublic": false,
+  "media": [
+    "cover.webp",
+    "store-framed.webp",
+    "seller-framed.webp",
+    "admin-framed.webp"
+  ],
+  "group": "client",
+  "caseStudy": {
+    "summary": "A Noon/Amazon-style multi-vendor marketplace with a storefront, Seller Center and admin console, where I work with clients as the Forward Deployed Engineer and build what they need.",
+    "problem": [
+      "Stores need one marketplace that handles listings, orders, payments, Saudi e-invoicing and buy-now-pay-later, without each store building its own tech."
+    ],
+    "role": [
+      "Forward Deployed Engineer: I listen to client problems, turn them into features and ship them, from the POS and payments to AI cataloguing and the design editor.",
+      "Own deployments across Cloudflare and AWS."
+    ],
+    "architecture": [
+      "Microservices with an HMVC structure on Node/NestJS; React and Next.js front ends per interface (storefront, Seller Center, admin console).",
+      "Integrations: ZATCA e-invoicing, ERP sync, payment gateways, Tabby and Tamara, Google Maps geofencing, Microsoft Translator.",
+      "AI cataloguing pipeline with data scrapers that fills listings from several catalogue databases."
+    ],
+    "challenges": [
+      "A design editor that turns product mockups into reusable placement templates for different artwork.",
+      "A role system that admins can customize and hand over without engineering help."
+    ],
+    "results": [
+      "Running on staging with the storefront, Seller Center and admin console."
+    ],
+    "next": [],
+    "measured": ""
+  },
+  "_todo": "TODO(moiez): add the live URL and any real numbers (stores, products, orders) once Droplyte launches.",
+  "diagrams": [
+    "stackFlow"
+  ]
+}

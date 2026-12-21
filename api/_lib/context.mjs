@@ -36,7 +36,8 @@ var skills_default = [
       "LLM features",
       "RAG",
       "Groq",
-      "Gemini"
+      "Gemini",
+      "MCP"
     ]
   },
   {
@@ -52,7 +53,8 @@ var skills_default = [
     items: [
       "System Design",
       "Component Based",
-      "Event-driven architecture"
+      "Event-driven architecture",
+      "Microservices"
     ]
   },
   {
@@ -71,7 +73,9 @@ var skills_default = [
       "Buefy",
       "Jquery",
       "Flutter",
-      "React Native"
+      "React Native",
+      "Swift",
+      "SwiftUI"
     ]
   },
   {
@@ -137,7 +141,10 @@ var skills_default = [
       "Google Wallet",
       "Sabre",
       "Amadeus",
-      "EmailJS"
+      "EmailJS",
+      "Tabby",
+      "Tamara",
+      "Google Maps"
     ]
   },
   {
@@ -147,7 +154,9 @@ var skills_default = [
       "GitHub",
       "GitLab",
       "Vercel",
-      "CI/CD"
+      "CI/CD",
+      "Cloudflare",
+      "AWS"
     ]
   },
   {
@@ -613,6 +622,8 @@ var events_default = [
 // src/data/projects/index.json
 var projects_default = [
   "twlm-pos",
+  "droplyte",
+  "niyyah",
   "company-support-chatbot",
   "botfolio",
   "aa-tourism",
@@ -1663,9 +1674,158 @@ var company_support_chatbot_default = {
   ]
 };
 
+// src/data/projects/droplyte.json
+var droplyte_default = {
+  id: "droplyte",
+  title: "Droplyte",
+  subtitle: "Multi-Vendor E-commerce Marketplace",
+  period: "2026",
+  description: [
+    "Droplyte \u2013 Multi-Vendor E-commerce Marketplace",
+    [
+      "A Noon/Amazon-style marketplace where many stores sell in one place, with a storefront for shoppers, a Seller Center for stores and an admin console for the Droplyte team. I work on it as the Forward Deployed Engineer.",
+      "Work directly with clients to understand their problems, then design and ship the solution, including the POS.",
+      "Built as microservices with an HMVC structure: NestJS/Node services, with React and Next.js front ends chosen per interface.",
+      "Integrated ZATCA e-invoicing, ERP sync, payment gateways and Tabby and Tamara buy-now-pay-later.",
+      "Added AI to product cataloguing: AI-assisted listings, data scrapers and links to several catalogue databases, plus Microsoft Translator for listings in English and Arabic.",
+      "Built a mockup and design editor that turns a product mockup into a placement template, so different artwork can be applied to it, and a customizable SVG-based wallet system.",
+      "Built a customizable multi-role system: admins create roles and hand them over without help from engineers.",
+      "Worked on search and SEO ranking, geofencing with Google Maps, reports and analytics, and chatbots that report the application's status.",
+      "Handle deployments and infrastructure across Cloudflare and AWS."
+    ]
+  ],
+  technologies: [
+    "NestJS",
+    "Node",
+    "React",
+    "NextJs",
+    "TypeScript",
+    "Microservices",
+    "ZATCA e-invoicing",
+    "Tabby",
+    "Tamara",
+    "Google Maps",
+    "LLM features",
+    "Cloudflare",
+    "AWS",
+    "RBAC"
+  ],
+  imageUrl: "/projects-media/droplyte/cover.webp",
+  projectUrl: "",
+  repoPublic: false,
+  media: [
+    "cover.webp",
+    "store-framed.webp",
+    "seller-framed.webp",
+    "admin-framed.webp"
+  ],
+  group: "client",
+  caseStudy: {
+    summary: "A Noon/Amazon-style multi-vendor marketplace with a storefront, Seller Center and admin console, where I work with clients as the Forward Deployed Engineer and build what they need.",
+    problem: [
+      "Stores need one marketplace that handles listings, orders, payments, Saudi e-invoicing and buy-now-pay-later, without each store building its own tech."
+    ],
+    role: [
+      "Forward Deployed Engineer: I listen to client problems, turn them into features and ship them, from the POS and payments to AI cataloguing and the design editor.",
+      "Own deployments across Cloudflare and AWS."
+    ],
+    architecture: [
+      "Microservices with an HMVC structure on Node/NestJS; React and Next.js front ends per interface (storefront, Seller Center, admin console).",
+      "Integrations: ZATCA e-invoicing, ERP sync, payment gateways, Tabby and Tamara, Google Maps geofencing, Microsoft Translator.",
+      "AI cataloguing pipeline with data scrapers that fills listings from several catalogue databases."
+    ],
+    challenges: [
+      "A design editor that turns product mockups into reusable placement templates for different artwork.",
+      "A role system that admins can customize and hand over without engineering help."
+    ],
+    results: [
+      "Running on staging with the storefront, Seller Center and admin console."
+    ],
+    next: [],
+    measured: ""
+  },
+  _todo: "TODO(moiez): add the live URL and any real numbers (stores, products, orders) once Droplyte launches.",
+  diagrams: [
+    "stackFlow"
+  ]
+};
+
+// src/data/projects/niyyah.json
+var niyyah_default = {
+  id: "niyyah",
+  title: "Niyyah",
+  subtitle: "AI Personal Assistant for the Apple Ecosystem",
+  period: "2026",
+  description: [
+    "Niyyah \u2013 AI Personal Assistant",
+    [
+      "A personal product I designed and built solo: an AI assistant that plans and manages your day from plain-language requests, typed or spoken in English, Urdu or a mix of both.",
+      'Natural-language planning: the agent tells permanent routine changes ("always") apart from one-day changes, and a scheduling engine rebuilds the day around fixed commitments.',
+      "Voice mode you can interrupt mid-sentence, with echo cancellation, end-of-speech detection and mixed English/Urdu recognition through Whisper.",
+      "Long-term memory (RAG): conversations are embedded in a vector index, so it remembers past decisions, clients and plans.",
+      "MCP server: Claude and other AI clients can read and edit the day through 13 tools, with OAuth 2.1 sign-in.",
+      "Multi-provider AI with fallback: NVIDIA Nemotron first, then Groq, Gemini, OpenRouter and Cloudflare Workers AI.",
+      "Native Swift/SwiftUI apps for iPhone (Home and Lock Screen widgets, Live Activities, Dynamic Island, alarms), Apple Watch and Mac, plus a web app and a Telegram bot with proactive morning, afternoon and evening check-ins."
+    ]
+  ],
+  technologies: [
+    "Swift",
+    "SwiftUI",
+    "TypeScript",
+    "Cloudflare",
+    "RAG",
+    "MCP",
+    "Groq",
+    "Gemini",
+    "OpenRouter",
+    "LLM features",
+    "OAuth2"
+  ],
+  imageUrl: "/projects-media/niyyah/cover.webp",
+  projectUrl: "",
+  repoPublic: false,
+  media: [
+    "cover.webp",
+    "today-framed.webp",
+    "glance-framed.webp"
+  ],
+  group: "ai",
+  caseStudy: {
+    summary: "An AI personal assistant across iPhone, Apple Watch, Mac, web and Telegram that plans your day from plain words, remembers past decisions and lets other AI tools connect through MCP.",
+    problem: [
+      "Most planners make you move blocks around by hand. Niyyah lets you describe the change in plain words, in English or Urdu, and rebuilds the day for you."
+    ],
+    role: [
+      "Sole designer and engineer: product design, the iOS/watchOS/macOS apps, backend, AI agent and prompts, scheduling algorithm, voice pipeline, RAG, MCP/OAuth, testing and deployment. I used AI coding tools heavily and reviewed everything they produced."
+    ],
+    architecture: [
+      "Apple apps in Swift/SwiftUI with WidgetKit, ActivityKit, App Intents, AlarmKit, App Groups and Keychain sharing.",
+      "TypeScript backend on Cloudflare Workers with D1 (SQLite) and cron triggers; Vectorize with BGE-M3 multilingual embeddings for memory, with keyword search as fallback.",
+      "Tool-calling agent over several AI providers with automatic fallback; MCP server on the official TypeScript SDK (Streamable HTTP, Zod schemas) behind OAuth 2.1 with PKCE.",
+      "Sync: the server holds the main copy, each device merges changes per setting (newest wins), and a fresh install restores everything."
+    ],
+    challenges: [
+      "A scheduling algorithm that splits meetings around fixed blocks and handles anchoring, deadlines and numbered repeat blocks, written in both Swift and TypeScript.",
+      "Found and fixed a data-loss bug where a fresh install overwrote the server's data.",
+      "Made NVIDIA Nemotron the first provider: about 3.5 s per reply with reasoning off, about 10 s with it on."
+    ],
+    results: [
+      "50 automated tests, strict TypeScript, and a SQLite stand-in for D1 in tests."
+    ],
+    next: [],
+    measured: ""
+  },
+  diagrams: [
+    "stackFlow"
+  ],
+  _todo: "TODO(moiez): add an App Store or TestFlight link and real usage numbers if you have them."
+};
+
 // src/data/projects.js
 var projectsById = {
   "twlm-pos": twlm_pos_default,
+  droplyte: droplyte_default,
+  niyyah: niyyah_default,
   "company-support-chatbot": company_support_chatbot_default,
   botfolio: botfolio_default,
   "design-dynamo": design_dynamo_default,
