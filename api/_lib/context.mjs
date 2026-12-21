@@ -1678,16 +1678,16 @@ var company_support_chatbot_default = {
 var droplyte_default = {
   id: "droplyte",
   title: "Droplyte",
-  subtitle: "Multi-Vendor E-commerce Marketplace",
+  subtitle: "Multi-Vendor E-commerce Marketplace with AI Cataloguing",
   period: "2026",
   description: [
     "Droplyte \u2013 Multi-Vendor E-commerce Marketplace",
     [
       "A Noon/Amazon-style marketplace where many stores sell in one place, with a storefront for shoppers, a Seller Center for stores and an admin console for the Droplyte team. I work on it as the Forward Deployed Engineer.",
+      "AI product cataloguing: AI-assisted listings that write and organise product data, data scrapers that fill the catalogue from several catalogue databases, and Microsoft Translator for listings in English and Arabic.",
       "Work directly with clients to understand their problems, then design and ship the solution, including the POS.",
       "Built as microservices with an HMVC structure: NestJS/Node services, with React and Next.js front ends chosen per interface.",
       "Integrated ZATCA e-invoicing, ERP sync, payment gateways and Tabby and Tamara buy-now-pay-later.",
-      "Added AI to product cataloguing: AI-assisted listings, data scrapers and links to several catalogue databases, plus Microsoft Translator for listings in English and Arabic.",
       "Built a mockup and design editor that turns a product mockup into a placement template, so different artwork can be applied to it, and a customizable SVG-based wallet system.",
       "Built a customizable multi-role system: admins create roles and hand them over without help from engineers.",
       "Worked on search and SEO ranking, geofencing with Google Maps, reports and analytics, and chatbots that report the application's status.",
@@ -1695,6 +1695,7 @@ var droplyte_default = {
     ]
   ],
   technologies: [
+    "LLM features",
     "NestJS",
     "Node",
     "React",
@@ -1705,7 +1706,6 @@ var droplyte_default = {
     "Tabby",
     "Tamara",
     "Google Maps",
-    "LLM features",
     "Cloudflare",
     "AWS",
     "RBAC"
@@ -1721,7 +1721,7 @@ var droplyte_default = {
   ],
   group: "client",
   caseStudy: {
-    summary: "A Noon/Amazon-style multi-vendor marketplace with a storefront, Seller Center and admin console, where I work with clients as the Forward Deployed Engineer and build what they need.",
+    summary: "A Noon/Amazon-style multi-vendor marketplace with AI product cataloguing, a storefront, Seller Center and admin console, where I work with clients as the Forward Deployed Engineer and build what they need.",
     problem: [
       "Stores need one marketplace that handles listings, orders, payments, Saudi e-invoicing and buy-now-pay-later, without each store building its own tech."
     ],
@@ -1730,9 +1730,9 @@ var droplyte_default = {
       "Own deployments across Cloudflare and AWS."
     ],
     architecture: [
+      "AI cataloguing: AI-assisted listings plus data scrapers that fill and enrich products from several catalogue databases, translated with Microsoft Translator.",
       "Microservices with an HMVC structure on Node/NestJS; React and Next.js front ends per interface (storefront, Seller Center, admin console).",
-      "Integrations: ZATCA e-invoicing, ERP sync, payment gateways, Tabby and Tamara, Google Maps geofencing, Microsoft Translator.",
-      "AI cataloguing pipeline with data scrapers that fills listings from several catalogue databases."
+      "Integrations: ZATCA e-invoicing, ERP sync, payment gateways, Tabby and Tamara, Google Maps geofencing, Microsoft Translator."
     ],
     challenges: [
       "A design editor that turns product mockups into reusable placement templates for different artwork.",
@@ -1747,6 +1747,9 @@ var droplyte_default = {
   _todo: "TODO(moiez): add the live URL and any real numbers (stores, products, orders) once Droplyte launches.",
   diagrams: [
     "stackFlow"
+  ],
+  alsoIn: [
+    "ai"
   ]
 };
 
