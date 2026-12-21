@@ -10,7 +10,7 @@
  * and the system prompt, models and token limits are fixed here, so the
  * endpoint can't be used as a general-purpose LLM proxy. See api/_lib/agent.js.
  */
-import { contactLeadFrom, runAgent } from './_lib/agent.js';
+import { contactLeadFrom, failReason, runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
 import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError, recentUpstreamErrors } from './_lib/llm.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
@@ -23,6 +23,12 @@ const MAX_HISTORY_ITEM = 700;
 
 // Best-effort per-instance rate limit: 20 requests per IP per 5 minutes.
 const rateLimited = createRateLimiter({ limit: 20, windowMs: 5 * 60 * 1000 });
+
+/** Shown when a lead could not be delivered to Telegram, so the visitor reaches Moieez directly. */
+const undelivered = (lang) =>
+  lang === 'ar'
+    ? 'عذراً، لم أتمكن من إرسال بياناتك الآن. تواصل مع معيز مباشرة عبر واتساب ‎+966 573240913 أو moiezdev@gmail.com.'
+    : "Sorry, I couldn't pass your details on just now. Please reach Moieez directly on WhatsApp (+966 573240913) or at moiezdev@gmail.com.";
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -66,31 +72,36 @@ export default async function handler(req, res) {
   };
 
   try {
-    const { reply, sources, truncated, leads = [] } = await runAgent({ question, history, lang, path });
+    const result = await runAgent({ question, history, lang, path });
+    const { sources, truncated, leads = [] } = result;
+    let { reply } = result;
     // the visitor typed an email or phone but the model didn't call save_lead: pass it on anyway
     if (!leads.length) {
-      const typed = contactLeadFrom(question);
+      const typed = contactLeadFrom(question, history);
       if (typed) leads.push(typed);
     }
     // awaited (2.5s cap each) because a serverless function can be frozen right after it responds
-    await Promise.all([
+    const [, ...sent] = await Promise.all([
       notifyChat({ question, reply, sources, meta }),
       ...leads.map((lead) => notifyLead({ lead, question, meta })),
     ]);
+    // never let the visitor believe details reached Moieez when they didn't
+    if (sent.includes(false)) reply = undelivered(lang);
     return sendJson(res, 200, { reply, sources, truncated });
   } catch (err) {
     console.warn('chat failed:', err.message);
     // even with no AI answer, contact details the visitor left still reach Moieez
-    const lead = contactLeadFrom(question);
-    await Promise.all([
-      notifyChat({ question, reply: `(no answer: ${err.message.slice(0, 120)})`, meta }),
+    const lead = contactLeadFrom(question, history);
+    const [, delivered] = await Promise.all([
+      notifyChat({ question, reply: `(no answer: ${failReason(err)})`, meta }),
       lead ? notifyLead({ lead, question, meta }) : null,
     ]);
     if (lead) {
-      const reply =
-        lang === 'ar'
+      const reply = delivered
+        ? lang === 'ar'
           ? 'شكراً! أرسلت بياناتك إلى معيز، وسيتواصل معك قريباً.'
-          : "Thanks! I've passed your details to Moieez, and he'll get back to you soon.";
+          : "Thanks! I've passed your details to Moieez, and he'll get back to you soon."
+        : undelivered(lang);
       return sendJson(res, 200, { reply, sources: [], truncated: false });
     }
     return sendJson(res, 502, { error: 'upstream_failed' });

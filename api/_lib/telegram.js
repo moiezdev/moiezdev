@@ -57,17 +57,19 @@ export function notifyChat({ question, reply, sources = [], meta }) {
   return send(lines.join('\n'));
 }
 
-/** A visitor left contact details: sent as its own message so it stands out. */
+/** A visitor left contact details: sent as its own message so it stands out. Resolves true once Telegram accepted it. */
 export function notifyLead({ lead, question, meta }) {
   const row = (k, v) => (v ? `<b>${k}:</b> ${esc(cut(v, 300))}` : '');
   const details = [
-    row('Type', lead.type),
+    row('Type', lead.type !== 'other' && lead.type),
     row('Name', lead.name),
     row('Email', lead.email),
     row('Phone', lead.phone),
     row('Company', lead.company),
     row('Role / project', lead.about),
     row('Wants', lead.wants),
+    row('Said before', lead.context),
+    lead.note ? `⚠️ <i>${esc(lead.note)}</i>` : '',
   ].filter(Boolean);
   return send([`🔥 <b>New lead</b> · ${header(meta)}`, '', ...details, '', row('Last message', cut(question, 600))].join('\n'));
 }

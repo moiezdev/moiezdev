@@ -129,21 +129,85 @@ function cleanLead(args) {
   return lead.email || lead.phone ? lead : null;
 }
 
+const OWN_EMAIL = /moiezdev@gmail\.com/i;
+const isOwnPhone = (v) => v.replace(/\D/g, '').endsWith('573240913');
+const LABEL = /\b(?:name|e-?mail|mail|phone\s*(?:no|number)?|phoneno|mobile|number|whatsapp|contact|company|org(?:anisation|anization)?)\s*[:=]/gi;
+
+/** "name: muse email: ..." -> { name: 'muse', ... }: values of labelled fields in one line or many. */
+function labelled(raw) {
+  const out = {};
+  const marks = [...raw.matchAll(LABEL)];
+  marks.forEach((m, i) => {
+    const key = m[0].toLowerCase().replace(/[\s:=-]/g, '');
+    const value = raw.slice(m.index + m[0].length, marks[i + 1]?.index ?? raw.length).split('\n')[0].replace(/[,;]\s*$/, '').trim();
+    if (key === 'name') out.name = value;
+    else if (/^(company|org)/.test(key)) out.company = value;
+  });
+  return out;
+}
+
+/** A short, plain name: letters only, at most 4 words, none of them filler. */
+function asName(s = '') {
+  const v = String(s).replace(/\s+/g, ' ').trim();
+  if (!/^[\p{L}' .-]{2,40}$/u.test(v) || v.split(' ').length > 4) return undefined;
+  if (/\b(send|again|please|thanks?|hi|hello|contact|call|me|my|him|email|phone|number)\b/i.test(v)) return undefined;
+  return v;
+}
+
+const RECRUITER = /\b(hir(e|ing)|recruit\w*|vacanc\w*|position|job|role|opening|interview|candidate|cv|resume|salary|full[- ]time|join (our|the) team)\b/i;
+const CLIENT = /\b(project|build|develop|app|website|web ?site|platform|quote|budget|freelance|contract|mvp|startup|my (business|company|store|shop)|need (an?|someone)|automation|chatbot)\b/i;
+
 /**
  * Contact details the visitor typed in this message, as a lead (or null).
  * Used when the AI fails, or forgets save_lead, so a visitor who left an email or
- * phone number always reaches Moieez. Moieez's own contacts are ignored.
+ * phone number always reaches Moieez. Earlier visitor messages give the context
+ * (what they want, recruiter or client). Moieez's own email or number alone is not
+ * a lead, but next to a visitor's details it is kept and flagged (likely a test).
  */
-export function contactLeadFrom(text = '') {
+export function contactLeadFrom(text = '', history = []) {
   const raw = String(text);
-  const own = (v) => /moiezdev@gmail\.com/i.test(v) || v.replace(/\D/g, '').endsWith('573240913');
-  const email = (raw.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || []).find((v) => !own(v));
-  const phone = (raw.match(/(?:\+|00)?\d[\d\s().-]{7,}\d/g) || []).find((v) => v.replace(/\D/g, '').length >= 9 && !own(v));
+  const emails = raw.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
+  const phones = (raw.match(/(?:\+|00)?\d[\d\s().-]{7,}\d/g) || []).filter((v) => v.replace(/\D/g, '').length >= 9);
+  const email = emails.find((v) => !OWN_EMAIL.test(v));
+  let phone = phones.find((v) => !isOwnPhone(v))?.trim();
   if (!email && !phone) return null;
-  // "musa alsami, musa@muse.com and 0505..." -> a short leading name, if there is one
-  const lead = raw.split(/[,\n]|\s(?:and|&)\s/)[0].trim();
-  const name = /^[\p{L}' .-]{2,40}$/u.test(lead) && lead.split(/\s+/).length <= 4 ? lead : undefined;
-  return cleanLead({ type: 'other', name, email, phone: phone?.trim(), about: raw.slice(0, 300) });
+  const notes = [];
+  if (!phone && phones.some(isOwnPhone)) {
+    phone = phones.find(isOwnPhone).trim();
+    notes.push("the phone number is Moieez's own (likely a test)");
+  }
+
+  const fields = labelled(raw);
+  let name = asName(fields.name) || asName(raw.match(/\b(?:my name is|i am|i'm|this is)\s+([\p{L}' .-]{2,40}?)(?=[,.\n]|\s+(?:and|from|my|email|phone)\b|$)/iu)?.[1]);
+  if (!name) {
+    // "musa alsami, musa@muse.com and 0505..." -> what is left once the contact details are taken out
+    let rest = raw;
+    for (const v of [...emails, ...phones]) rest = rest.split(v).join(' ');
+    name = asName(rest.replace(LABEL, ' ').replace(/[,;:+()]|\s(?:and|&)\s/gi, ' '));
+  }
+
+  const earlier = history.filter((m) => m.role === 'user').map((m) => String(m.content).trim()).filter(Boolean).slice(-3);
+  const said = [...earlier, raw].join(' ');
+  const type = RECRUITER.test(said) ? 'recruiter' : CLIENT.test(said) ? 'client' : undefined;
+  const lead = cleanLead({ type, name, email, phone, company: fields.company });
+  if (!lead) return null;
+  if (!type) delete lead.type;
+  if (earlier.length) lead.context = earlier.map((m) => (m.length > 120 ? `${m.slice(0, 120)}…` : m)).join(' / ');
+  if (notes.length) lead.note = notes.join('; ');
+  return lead;
+}
+
+/** A short reason Forge had no answer, for the Telegram log, e.g. "Groq busy (rate limit), Gemini key invalid". */
+export function failReason(err) {
+  const list = err?.failures?.length ? err.failures : [err || {}];
+  const why = list.map(({ model = '', status, message = '' }) => {
+    const p = /gemini/i.test(model + message) ? 'Gemini' : /groq/i.test(model + message) ? 'Groq' : 'AI';
+    if (status === 429) return `${p} busy (rate limit)`;
+    if (/api key|api_key|unauthori[sz]ed|invalid.*key/i.test(message) || status === 401 || status === 403) return `${p} key invalid`;
+    if (/timeout|aborted/i.test(message)) return `${p} timed out`;
+    return status ? `${p} error ${status}` : `${p} unavailable`;
+  });
+  return [...new Set(why)].join(', ');
 }
 
 export async function runTool(name, args, seen = new Map(), leads = [], restore = (v) => v) {
@@ -222,6 +286,7 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
   const base = [{ role: 'system', content: system }, ...history, { role: 'user', content: question }];
 
   let lastError;
+  const failures = [];
   for (const target of chatModels()) {
     const messages = [...base];
     let useTools = true;
@@ -272,8 +337,11 @@ export async function runAgent({ question, history = [], lang = 'en', path = '/'
       }
     } catch (err) {
       lastError = err;
+      failures.push({ model: target.id, status: err.status, message: err.message });
       console.warn(`agent: ${target.id} failed:`, err.message);
     }
   }
-  throw lastError || new UpstreamError(502, 'no reply');
+  const err = lastError || new UpstreamError(502, 'no reply');
+  err.failures = failures;
+  throw err;
 }
