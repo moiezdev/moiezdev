@@ -101,8 +101,6 @@ export function buildContext(question = '', { path = '/', previousQuestion = '',
     relevant = selectRelevantProjects(previousQuestion, { exclude: viewing?.id });
   }
 
-  const event = events?.[0];
-
   return {
     visitor: {
       currentPage: PAGE_NAMES[path] || (viewing ? `Project page: ${viewing.title}` : path),
@@ -145,16 +143,14 @@ export function buildContext(question = '', { path = '/', previousQuestion = '',
       period: education.period,
       languages: education.languages,
     },
-    ...(event
+    ...(events?.length
       ? {
-          events: [
-            {
-              name: event.name,
-              place: event.place?.en,
-              note: event.summary?.en,
-              seen: event.photos.map((p) => p.caption?.en),
-            },
-          ],
+          events: events.map((event) => ({
+            name: event.name,
+            place: event.place?.en,
+            note: event.summary?.en,
+            seen: event.photos.map((p) => p.caption?.en),
+          })),
         }
       : {}),
     contact: {

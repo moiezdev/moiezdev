@@ -1,0 +1,69 @@
+{
+  "id": "niyyah",
+  "title": "Niyyah",
+  "subtitle": "AI Personal Assistant for the Apple Ecosystem",
+  "period": "2026",
+  "description": [
+    "Niyyah – AI Personal Assistant",
+    [
+      "A personal product I designed and built solo: an AI assistant that plans and manages your day from plain-language requests, typed or spoken in English, Urdu or a mix of both.",
+      "Natural-language planning: the agent tells permanent routine changes (\"always\") apart from one-day changes, and a scheduling engine rebuilds the day around fixed commitments.",
+      "Voice mode you can interrupt mid-sentence, with echo cancellation, end-of-speech detection and mixed English/Urdu recognition through Whisper.",
+      "Long-term memory (RAG): conversations are embedded in a vector index, so it remembers past decisions, clients and plans.",
+      "MCP server: Claude and other AI clients can read and edit the day through 13 tools, with OAuth 2.1 sign-in.",
+      "Multi-provider AI with fallback: NVIDIA Nemotron first, then Groq, Gemini, OpenRouter and Cloudflare Workers AI.",
+      "Native Swift/SwiftUI apps for iPhone (Home and Lock Screen widgets, Live Activities, Dynamic Island, alarms), Apple Watch and Mac, plus a web app and a Telegram bot with proactive morning, afternoon and evening check-ins."
+    ]
+  ],
+  "technologies": [
+    "Swift",
+    "SwiftUI",
+    "TypeScript",
+    "Cloudflare",
+    "RAG",
+    "MCP",
+    "Groq",
+    "Gemini",
+    "OpenRouter",
+    "LLM features",
+    "OAuth2"
+  ],
+  "imageUrl": "/projects-media/niyyah/cover.webp",
+  "projectUrl": "",
+  "repoPublic": false,
+  "media": [
+    "cover.webp",
+    "today-framed.webp",
+    "glance-framed.webp"
+  ],
+  "group": "ai",
+  "caseStudy": {
+    "summary": "An AI personal assistant across iPhone, Apple Watch, Mac, web and Telegram that plans your day from plain words, remembers past decisions and lets other AI tools connect through MCP.",
+    "problem": [
+      "Most planners make you move blocks around by hand. Niyyah lets you describe the change in plain words, in English or Urdu, and rebuilds the day for you."
+    ],
+    "role": [
+      "Sole designer and engineer: product design, the iOS/watchOS/macOS apps, backend, AI agent and prompts, scheduling algorithm, voice pipeline, RAG, MCP/OAuth, testing and deployment. I used AI coding tools heavily and reviewed everything they produced."
+    ],
+    "architecture": [
+      "Apple apps in Swift/SwiftUI with WidgetKit, ActivityKit, App Intents, AlarmKit, App Groups and Keychain sharing.",
+      "TypeScript backend on Cloudflare Workers with D1 (SQLite) and cron triggers; Vectorize with BGE-M3 multilingual embeddings for memory, with keyword search as fallback.",
+      "Tool-calling agent over several AI providers with automatic fallback; MCP server on the official TypeScript SDK (Streamable HTTP, Zod schemas) behind OAuth 2.1 with PKCE.",
+      "Sync: the server holds the main copy, each device merges changes per setting (newest wins), and a fresh install restores everything."
+    ],
+    "challenges": [
+      "A scheduling algorithm that splits meetings around fixed blocks and handles anchoring, deadlines and numbered repeat blocks, written in both Swift and TypeScript.",
+      "Found and fixed a data-loss bug where a fresh install overwrote the server's data.",
+      "Made NVIDIA Nemotron the first provider: about 3.5 s per reply with reasoning off, about 10 s with it on."
+    ],
+    "results": [
+      "50 automated tests, strict TypeScript, and a SQLite stand-in for D1 in tests."
+    ],
+    "next": [],
+    "measured": ""
+  },
+  "diagrams": [
+    "stackFlow"
+  ],
+  "_todo": "TODO(moiez): add an App Store or TestFlight link and real usage numbers if you have them."
+}

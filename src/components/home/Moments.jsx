@@ -88,22 +88,19 @@ const Lightbox = ({ photos, index, onClose, onGo, lang }) => {
   );
 };
 
-/** Gallery of industry events, e.g. LEAP: a bento grid, or a compact strip. */
+/** Gallery of industry events, e.g. LEAP: a bento grid of the latest, or compact strips for every event. */
 const Moments = ({ compact = false }) => {
   const { t, lang } = useContent();
-  const event = events[0];
-  const [open, setOpen] = useState(null);
-  const count = event?.photos.length || 0;
-  const go = useCallback((n) => setOpen(((n % count) + count) % count), [count]);
+  const [open, setOpen] = useState(null); // { event, index }
+  const count = open?.event.photos.length || 0;
+  const go = useCallback((n) => setOpen((o) => o && { ...o, index: ((n % count) + count) % count }), [count]);
   const close = useCallback(() => setOpen(null), []);
-  if (!event) return null;
+  if (!events.length) return null;
 
-  const [cover, ...rest] = event.photos;
-
-  const Tile = ({ photo, index, className = '', big = false }) => (
+  const Tile = ({ event, photo, index, className = '', big = false }) => (
     <button
       type="button"
-      onClick={() => setOpen(index)}
+      onClick={() => setOpen({ event, index })}
       data-cursor-label={t('moments.view')}
       className={`group relative block w-full h-full overflow-hidden rounded-[24px] md:rounded-[28px] bg-surface-2 text-start ${className}`}
     >
@@ -123,39 +120,72 @@ const Moments = ({ compact = false }) => {
     </button>
   );
 
+  const Heading = ({ event }) => (
+    <div>
+      <h2 className="headline-2 text-label">
+        {event.name} <span className="text-label-3">· {event.place[lang]}</span>
+      </h2>
+    </div>
+  );
+
+  // one event, compact: header + a strip of photos (or the photo beside the text when there's only one)
+  const Strip = ({ event }) =>
+    event.photos.length === 1 ? (
+      <Reveal className="grid gap-5 md:gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:items-center">
+        <div className="flex flex-col gap-3">
+          <Heading event={event} />
+          <p className="text-[15px] leading-relaxed text-label-2 max-w-xl">{event.summary[lang]}</p>
+        </div>
+        <div className="aspect-[4/5] w-full max-w-[360px] md:max-w-none">
+          <Tile event={event} photo={event.photos[0]} index={0} />
+        </div>
+      </Reveal>
+    ) : (
+      <>
+        <Reveal className="mb-6 md:mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
+          <Heading event={event} />
+          <p className="text-[15px] leading-relaxed text-label-2 max-w-xl">{event.summary[lang]}</p>
+        </Reveal>
+        <Reveal className="grid gap-2 md:gap-3 grid-cols-2 sm:grid-cols-5">
+          {event.photos.map((photo, i) => (
+            <div key={photo.src} className={`aspect-[4/5] ${i === 0 ? 'col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5]' : ''}`}>
+              <Tile event={event} photo={photo} index={i} />
+            </div>
+          ))}
+        </Reveal>
+      </>
+    );
+
+  const latest = events[0];
+  const [cover, ...rest] = latest.photos;
+
   return (
     <section className="w-full px-5 pt-28 md:pt-40" id="moments">
       <div className="app-container">
         {compact ? (
           <>
-            <Reveal className="mb-6 md:mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
-              <div>
-                <p className="eyebrow mb-2">{t('moments.eyebrow')}</p>
-                <h2 className="headline-2 text-label">
-                  {event.name} <span className="text-label-3">· {event.place[lang]}</span>
-                </h2>
-              </div>
-              <p className="text-[15px] leading-relaxed text-label-2 max-w-xl">{event.summary[lang]}</p>
+            <Reveal>
+              <p className="eyebrow mb-4 md:mb-6">{t('moments.eyebrow')}</p>
             </Reveal>
-            <Reveal className="grid gap-2 md:gap-3 grid-cols-2 sm:grid-cols-5">
-              {event.photos.map((photo, i) => (
-                <div key={photo.src} className={`aspect-[4/5] ${i === 0 ? 'col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5]' : ''}`}>
-                  <Tile photo={photo} index={i} />
+            <div className="flex flex-col gap-16 md:gap-24">
+              {events.map((event) => (
+                <div key={event.id}>
+                  <Strip event={event} />
                 </div>
               ))}
-            </Reveal>
+            </div>
           </>
         ) : (
           <>
-            <SectionTitle eyebrow={t('moments.eyebrow')} title={t('moments.headline')} subtitle={event.summary[lang]} />
+            <SectionTitle eyebrow={t('moments.eyebrow')} title={t('moments.headline')} subtitle={latest.summary[lang]} />
 
             <Reveal className="grid gap-3 md:gap-4 grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:h-[640px]">
               <div className="col-span-2 row-span-2 aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto">
-                <Tile photo={cover} index={0} big />
+                <Tile event={latest} photo={cover} index={0} big />
               </div>
               {rest.map((photo, i) => (
                 <div key={photo.src} className="aspect-[3/4] lg:aspect-auto">
-                  <Tile photo={photo} index={i + 1} />
+                  <Tile event={latest} photo={photo} index={i + 1} />
                 </div>
               ))}
             </Reveal>
@@ -165,7 +195,7 @@ const Moments = ({ compact = false }) => {
 
       {open !== null &&
         createPortal(
-          <Lightbox photos={event.photos} index={open} onClose={close} onGo={go} lang={lang} />,
+          <Lightbox photos={open.event.photos} index={open.index} onClose={close} onGo={go} lang={lang} />,
           document.body,
         )}
     </section>

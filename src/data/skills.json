@@ -10,7 +10,8 @@
       "LLM features",
       "RAG",
       "Groq",
-      "Gemini"
+      "Gemini",
+      "MCP"
     ]
   },
   {
@@ -26,7 +27,8 @@
     "items": [
       "System Design",
       "Component Based",
-      "Event-driven architecture"
+      "Event-driven architecture",
+      "Microservices"
     ]
   },
   {
@@ -45,7 +47,9 @@
       "Buefy",
       "Jquery",
       "Flutter",
-      "React Native"
+      "React Native",
+      "Swift",
+      "SwiftUI"
     ]
   },
   {
@@ -111,7 +115,10 @@
       "Google Wallet",
       "Sabre",
       "Amadeus",
-      "EmailJS"
+      "EmailJS",
+      "Tabby",
+      "Tamara",
+      "Google Maps"
     ]
   },
   {
@@ -121,7 +128,9 @@
       "GitHub",
       "GitLab",
       "Vercel",
-      "CI/CD"
+      "CI/CD",
+      "Cloudflare",
+      "AWS"
     ]
   },
   {

@@ -53,7 +53,7 @@ const Projects = () => {
   const finished = projects.filter((p) => p.status !== 'in-progress');
   const inProgress = projects.filter((p) => p.status === 'in-progress');
   const featured = finished.filter((p) => p.featured);
-  const ai = finished.filter((p) => !p.featured && p.group === 'ai');
+  const ai = finished.filter((p) => !p.featured && (p.group === 'ai' || p.alsoIn?.includes('ai')));
   const client = finished.filter((p) => !p.featured && p.group !== 'earlier' && p.group !== 'ai');
   const earlier = finished.filter((p) => !p.featured && p.group === 'earlier');
   // the count is computed from the same list the page renders (in-progress work included)

@@ -1,5 +1,26 @@
 [
   {
+    "id": "made-in-russia-tutashop-2026",
+    "name": "Made in Russia × Tutashop",
+    "place": {
+      "en": "Centro Olaya, Riyadh · Dec 2026",
+      "ar": "سنترو العليا، الرياض · ديسمبر ٢٠٢٦"
+    },
+    "summary": {
+      "en": "Invited to a food-tasting showcase with Tutashop Natural Foods. Talked with the team about how AI and retail tech can take over a small food brand's repetitive work: stock, orders and customer follow-ups.",
+      "ar": "بدعوة لحضور معرض تذوق مع توتاشوب للأغذية الطبيعية، وتحدثت مع الفريق عن كيف يمكن للذكاء الاصطناعي وتقنيات التجزئة أن تتولى الأعمال المتكررة لعلامة غذائية صغيرة: المخزون والطلبات ومتابعة العملاء."
+    },
+    "photos": [
+      {
+        "src": "/events/tutashop-2026/group.webp",
+        "caption": {
+          "en": "At the Made in Russia showcase, Riyadh",
+          "ar": "في معرض «صُنع في روسيا»، الرياض"
+        }
+      }
+    ]
+  },
+  {
     "id": "leap-2026",
     "name": "LEAP 2026",
     "place": {

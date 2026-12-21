@@ -69,6 +69,18 @@
     "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgC7IExgtxff5UrmwFq1n+6iIAAA+W1L5oOgmlVb5FZdkh1Hdyd4O9tNJg+mKdp0XaU5OV6vGjsHEcUra89kR+gXRFaosvvip5I6payVHFwGfkpdqnoy8P6Sf4Kp9OQF/epS+6z8wIAU2UyRA/T3zTYEB0uUeKRPSrNVh/Ez47N6LNj5LkU75H+uGfEH9B2nMoUNKugAAA==",
     "hash": "01b8fab8e180"
   },
+  "/events/tutashop-2026/group.webp": {
+    "w": 1152,
+    "h": 1536,
+    "base": "/img/events/tutashop-2026/group",
+    "widths": [
+      480,
+      960,
+      1152
+    ],
+    "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdIExgwxb7Ilt9SYHXWkAqliTgAP5rCulGmeOSB59+XUVevrrYbpDR1jzGn9QYxZJ+2P/TN2G3m0Fvd2EAMl20ClJl0WAZX4TeV7nyhpVsScCvylodcG8jH1YlMTV6XuvEeNQn/XnX/eHBWNMh+SiNcvPxt3LrfrgvX7HzdmrJOfw71o2viJoBUfZI5kaL/yw8pftW17/ZCXF89Fa7SamHiAAA",
+    "hash": "00640ef9305b"
+  },
   "/heroSection/hero-img.webp": {
     "w": 1246,
     "h": 1400,
@@ -314,6 +326,58 @@
     "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAQCdASoQAAoAA4BaJZACdAEOtWtWAAD8H1iNf8TWVVZp1UfiFEQltX3zLNGOxGTSvje+D5qoYQRPoF9aq7pC/Gudvesf1AuN8XlIMLCAnO8m5G4j1Vxkx2AAAA==",
     "hash": "84194e0de583"
   },
+  "/projects-media/droplyte/admin-framed.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/droplyte/admin-framed",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACwAQCdASoQAAoAA4BaJZwAAp1IX65AAP7obXGxq5GyK6IGiROt8ql6qnzex3FtoGd6EAAA",
+    "hash": "24ee19523d81"
+  },
+  "/projects-media/droplyte/cover.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/droplyte/cover",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAoAA4BaJZQCdADwU8mg2/yAAP72E86IumRcxF4qZy90znl+cY56bvqk7fGNSX+aSDaDeo/JQS+Ik/A9NaAA",
+    "hash": "44813bf51505"
+  },
+  "/projects-media/droplyte/seller-framed.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/droplyte/seller-framed",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAoAA4BaJZwAAlvxmPQAAP7obXExyL9w+cQGtgDSEuFJecYsuEykdR9L1b1bYAA=",
+    "hash": "ed0d1cf6821e"
+  },
+  "/projects-media/droplyte/store-framed.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/droplyte/store-framed",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoAA4BaJZQAAueFzUByAAD+9NbiW/u4WNSozRgMYHzBjGQ6gQnv8ICGgb1gouWlmAAA",
+    "hash": "0f9caa542a1c"
+  },
   "/projects-media/eims/main.webp": {
     "w": 600,
     "h": 600,
@@ -439,6 +503,45 @@
     ],
     "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAoAA4BaJQBdgCHQUTvz0nwAAP7N/VOKaMXw/i1RlKg20wyt7DlFcF1w80s5Zc2/1P308okDqgykJY1T4hoAAAA=",
     "hash": "94793ee30dbc"
+  },
+  "/projects-media/niyyah/cover.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/niyyah/cover",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAoAA4BaJZwAAuQBOV8nCgAA/vTVAlmV4yhIg10voJv7hF2/Dbk1pnnUeAJKqc/CyHua/VskwN37RZUubN2BGAgAAA==",
+    "hash": "e8366a72dd5e"
+  },
+  "/projects-media/niyyah/glance-framed.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/niyyah/glance-framed",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAoAA4BaJZwAD5FO0doE3FxoAP72E85rT21nddTf26F1YBlADBqXtEjiGq9Y7g5XS4YLuMK/LtMoxCQeenxCppzHXMHqyWt4O4zdWcBAAA==",
+    "hash": "a499c98962bc"
+  },
+  "/projects-media/niyyah/today-framed.webp": {
+    "w": 2400,
+    "h": 1500,
+    "base": "/img/projects-media/niyyah/today-framed",
+    "widths": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAoAA4BaJZwAAujdG7EIAAD+9hEGMRzf7t8p5zqE/1bN994xq2pstpZMAO20coXBXvkRtcwEAAAA",
+    "hash": "3d1869ccc241"
   },
   "/projects-media/portfolio/cover.webp": {
     "w": 2400,

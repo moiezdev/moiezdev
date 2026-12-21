@@ -137,7 +137,7 @@
       "groupEarlier": "Earlier work",
       "groupEarlierBlurb": "Brochure sites and a personal project from earlier in my career.",
       "groupAi": "AI projects",
-      "groupAiBlurb": "LLM features and assistants built with OpenRouter (DeepSeek)."
+      "groupAiBlurb": "AI assistants, agents and LLM features: RAG, MCP, voice and multi-provider fallback."
     },
     "skills": {
       "section": "skills",
@@ -689,7 +689,7 @@
       "groupEarlier": "أعمال سابقة",
       "groupEarlierBlurb": "مواقع تعريفية ومشروع شخصي من بدايات مسيرتي.",
       "groupAi": "مشاريع الذكاء الاصطناعي",
-      "groupAiBlurb": "ميزات ومساعدات بالنماذج اللغوية مبنية باستخدام OpenRouter (DeepSeek)."
+      "groupAiBlurb": "مساعدات ووكلاء وميزات بالنماذج اللغوية: RAG وMCP والصوت والتبديل بين عدة مزوّدين."
     },
     "skills": {
       "section": "المهارات",
