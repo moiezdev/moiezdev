@@ -55,6 +55,7 @@ export class UpstreamError extends Error {
   constructor(status, detail, model = null) {
     super(`${model || 'upstream'} ${status}: ${String(detail).slice(0, 300)}`);
     this.status = status;
+    this.model = model;
     // Groq: "Please try again in 2.1s"
     this.retryAfter = Number(String(detail).match(/try again in ([\d.]+)s/i)?.[1]) || 0;
     if (status) {
