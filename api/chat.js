@@ -14,7 +14,7 @@ import { contactLeadFrom, failReason, runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
 import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError, recentUpstreamErrors } from './_lib/llm.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
-import { notifyChat, notifyLead, telegramConfigured } from './_lib/telegram.js';
+import { chatLogEnabled, notifyChat, notifyLead, telegramConfigured } from './_lib/telegram.js';
 
 // room for a pasted job description
 const MAX_QUESTION = 3000;
@@ -38,6 +38,7 @@ export default async function handler(req, res) {
       chatModels: chatModels().map((m) => m.id),
       embeddingsConfigured: embeddingsConfigured(),
       telegramConfigured: telegramConfigured(),
+      telegramChatLog: chatLogEnabled(),
       knowledge: knowledgeInfo(),
       ...(lastUpstreamError.status ? { lastUpstreamError, recentUpstreamErrors } : {}),
     });

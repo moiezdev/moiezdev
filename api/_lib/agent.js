@@ -56,7 +56,7 @@ export const TOOLS = [
     function: {
       name: 'save_lead',
       description:
-        "Pass a visitor's contact details to Moieez (he gets them instantly). Call only after the visitor has given an email or phone number and agreed to be contacted.",
+        "Pass a visitor's contact details to Moieez (he gets them instantly). Call only when the visitor wants to speak with Moieez or be contacted by him (asked to talk, call, meet, hire or be connected) and has given an email or phone number. Never for an email or number that is just part of a pasted job post or other text.",
       parameters: {
         type: 'object',
         properties: {
@@ -157,6 +157,22 @@ function asName(s = '') {
 const RECRUITER = /\b(hir(e|ing)|recruit\w*|vacanc\w*|position|job|role|opening|interview|candidate|cv|resume|salary|full[- ]time|join (our|the) team)\b/i;
 const CLIENT = /\b(project|build|develop|app|website|web ?site|platform|quote|budget|freelance|contract|mvp|startup|my (business|company|store|shop)|need (an?|someone)|automation|chatbot)\b/i;
 
+const CONTACT_INTENT =
+  /\b(contact|connect|speak|talk|call|meet|meeting|reach|get in touch|hire|hiring|inform|tell him|let him know|message|whats ?app|email me|text me|book|schedule|baat|rabta|milna|bata(o|na)|contact karo)\b|تواصل|اتصل|كلم|أتحدث|اتحدث|موعد/i;
+const ASKED_FOR_DETAILS = /\b(email|e-mail|phone|number|contact details|whats ?app|name)\b|بريد|رقم/i;
+
+/**
+ * Only visitors who want to speak with Moieez become leads: they said so in this or an
+ * earlier message, or Forge had just asked for their details and they replied.
+ * An email in a pasted job post or a question alone is not a lead.
+ */
+function wantsContact(raw, history) {
+  const users = history.filter((m) => m.role === 'user').slice(-3).map((m) => String(m.content));
+  if ([raw, ...users].some((t) => CONTACT_INTENT.test(t))) return true;
+  const lastBot = [...history].reverse().find((m) => m.role === 'assistant');
+  return Boolean(lastBot && ASKED_FOR_DETAILS.test(String(lastBot.content)) && raw.length < 200);
+}
+
 /**
  * Contact details the visitor typed in this message, as a lead (or null).
  * Used when the AI fails, or forgets save_lead, so a visitor who left an email or
@@ -166,6 +182,7 @@ const CLIENT = /\b(project|build|develop|app|website|web ?site|platform|quote|bu
  */
 export function contactLeadFrom(text = '', history = []) {
   const raw = String(text);
+  if (!wantsContact(raw, history)) return null;
   const emails = raw.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || [];
   const phones = (raw.match(/(?:\+|00)?\d[\d\s().-]{7,}\d/g) || []).filter((v) => v.replace(/\D/g, '').length >= 9);
   const email = emails.find((v) => !OWN_EMAIL.test(v));
