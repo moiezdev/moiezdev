@@ -10,7 +10,7 @@
  * and the system prompt, models and token limits are fixed here, so the
  * endpoint can't be used as a general-purpose LLM proxy. See api/_lib/agent.js.
  */
-import { runAgent } from './_lib/agent.js';
+import { contactLeadFrom, runAgent } from './_lib/agent.js';
 import { clientIp, clip, createRateLimiter, readJsonBody, sendJson } from './_lib/http.js';
 import { aiConfigured, chatModels, embeddingsConfigured, lastUpstreamError, recentUpstreamErrors } from './_lib/llm.js';
 import { knowledgeInfo } from './_lib/rag/retriever.js';
@@ -67,6 +67,11 @@ export default async function handler(req, res) {
 
   try {
     const { reply, sources, truncated, leads = [] } = await runAgent({ question, history, lang, path });
+    // the visitor typed an email or phone but the model didn't call save_lead: pass it on anyway
+    if (!leads.length) {
+      const typed = contactLeadFrom(question);
+      if (typed) leads.push(typed);
+    }
     // awaited (2.5s cap each) because a serverless function can be frozen right after it responds
     await Promise.all([
       notifyChat({ question, reply, sources, meta }),
@@ -75,7 +80,19 @@ export default async function handler(req, res) {
     return sendJson(res, 200, { reply, sources, truncated });
   } catch (err) {
     console.warn('chat failed:', err.message);
-    await notifyChat({ question, reply: `(no answer: ${err.message.slice(0, 120)})`, meta });
+    // even with no AI answer, contact details the visitor left still reach Moieez
+    const lead = contactLeadFrom(question);
+    await Promise.all([
+      notifyChat({ question, reply: `(no answer: ${err.message.slice(0, 120)})`, meta }),
+      lead ? notifyLead({ lead, question, meta }) : null,
+    ]);
+    if (lead) {
+      const reply =
+        lang === 'ar'
+          ? 'شكراً! أرسلت بياناتك إلى معيز، وسيتواصل معك قريباً.'
+          : "Thanks! I've passed your details to Moieez, and he'll get back to you soon.";
+      return sendJson(res, 200, { reply, sources: [], truncated: false });
+    }
     return sendJson(res, 502, { error: 'upstream_failed' });
   }
 }

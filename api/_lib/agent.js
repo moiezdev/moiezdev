@@ -129,6 +129,23 @@ function cleanLead(args) {
   return lead.email || lead.phone ? lead : null;
 }
 
+/**
+ * Contact details the visitor typed in this message, as a lead (or null).
+ * Used when the AI fails, or forgets save_lead, so a visitor who left an email or
+ * phone number always reaches Moieez. Moieez's own contacts are ignored.
+ */
+export function contactLeadFrom(text = '') {
+  const raw = String(text);
+  const own = (v) => /moiezdev@gmail\.com/i.test(v) || v.replace(/\D/g, '').endsWith('573240913');
+  const email = (raw.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || []).find((v) => !own(v));
+  const phone = (raw.match(/(?:\+|00)?\d[\d\s().-]{7,}\d/g) || []).find((v) => v.replace(/\D/g, '').length >= 9 && !own(v));
+  if (!email && !phone) return null;
+  // "musa alsami, musa@muse.com and 0505..." -> a short leading name, if there is one
+  const lead = raw.split(/[,\n]|\s(?:and|&)\s/)[0].trim();
+  const name = /^[\p{L}' .-]{2,40}$/u.test(lead) && lead.split(/\s+/).length <= 4 ? lead : undefined;
+  return cleanLead({ type: 'other', name, email, phone: phone?.trim(), about: raw.slice(0, 300) });
+}
+
 export async function runTool(name, args, seen = new Map(), leads = [], restore = (v) => v) {
   if (name === 'save_lead') {
     const lead = cleanLead(Object.fromEntries(Object.entries(args).map(([k, v]) => [k, restore(v)])));

@@ -55,6 +55,8 @@ export class UpstreamError extends Error {
   constructor(status, detail, model = null) {
     super(`${model || 'upstream'} ${status}: ${String(detail).slice(0, 300)}`);
     this.status = status;
+    // Groq: "Please try again in 2.1s"
+    this.retryAfter = Number(String(detail).match(/try again in ([\d.]+)s/i)?.[1]) || 0;
     if (status) {
       let reason = String(detail).slice(0, 160);
       try {
@@ -75,7 +77,19 @@ export class UpstreamError extends Error {
  * @param {{ provider: string, model: string, id: string }} target from chatModels()
  * @param {{ messages: object[], tools?: object[], maxTokens?: number, temperature?: number, timeoutMs?: number }} req
  */
-export async function chatCompletion(target, { messages, tools, maxTokens = 700, temperature = 0.3, timeoutMs = 20000 }) {
+export async function chatCompletion(target, req) {
+  try {
+    return await chatOnce(target, req);
+  } catch (err) {
+    // free Groq limits are per minute: when it says "try again in 2.1s", wait once and retry
+    const wait = err instanceof UpstreamError && err.status === 429 ? err.retryAfter : 0;
+    if (!(wait > 0 && wait <= 5)) throw err;
+    await new Promise((r) => setTimeout(r, wait * 1000 + 250));
+    return chatOnce(target, req);
+  }
+}
+
+async function chatOnce(target, { messages, tools, maxTokens = 700, temperature = 0.3, timeoutMs = 20000 }) {
   const { provider, model, id } = target;
   const reasoning = /gpt-oss/.test(model);
   const r = await fetch(PROVIDERS[provider].url, {
